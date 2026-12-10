@@ -57,10 +57,12 @@
 
 <header class="top"><div class="top-in">
   <a class="brand" href="./" aria-label="Home">
-    <img src="img/favicon.svg" alt="" width="40" height="40">
-    <span><b data-i="title">آسان زکوٰۃ</b><small data-i="subtitle">سونے کی زکوٰۃ کا کیلکولیٹر</small></span>
+    <img src="img/favicon.svg" alt="" width="36" height="36">
+    <b data-i="title">آسان زکوٰۃ</b>
   </a>
+  <span class="top-sub" data-i="subtitle">سونے کی زکوٰۃ کا کیلکولیٹر</span>
   <div class="top-actions">
+    <button class="hdr-listen" id="introBtn" type="button" aria-label="How to use — listen"><span aria-hidden="true">🔊</span><span class="hl-txt" data-i="listen_short">طریقہ سنیں</span></button>
     <button class="lang" id="langBtn" type="button" aria-label="Change language">English</button>
   </div>
 </div></header>
@@ -74,21 +76,18 @@
     <div class="app-grid">
     <!-- INPUT CARD -->
     <section class="card calc-card" aria-labelledby="h-calc">
-      <div class="cc-head">
-        <h2 id="h-calc" data-i="calc_title">سونے کی زکوٰۃ</h2>
-        <button class="tonal-btn" id="introBtn" type="button"><span aria-hidden="true">🔊</span> <span data-i="listen_short">کیسے استعمال کریں</span></button>
-      </div>
+      <h2 class="sr-only" id="h-calc" data-i="calc_title">سونے کی زکوٰۃ</h2>
 
       <div class="field">
         <div class="field-label">
-          <span id="h-karat" data-i="q_karat">سونا کتنے کیرٹ کا ہے؟</span>
+          <span id="h-karat" data-i="q_karat">سونا کتنے کیرٹ (قیراط) کا ہے؟</span>
           <button class="icon-btn" type="button" data-say="step_karat" aria-label="Listen">🔊</button>
         </div>
         <div class="karats" role="radiogroup" aria-labelledby="h-karat">
-          <button type="button" class="karat k24" data-k="24" role="radio"><span class="coin">24</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k24d">بسکٹ / خالص</small></button>
-          <button type="button" class="karat k22" data-k="22" role="radio"><span class="coin">22</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k22d">عام زیور</small></button>
-          <button type="button" class="karat k21" data-k="21" role="radio"><span class="coin">21</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k21d">زیور</small></button>
-          <button type="button" class="karat k18" data-k="18" role="radio"><span class="coin">18</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k18d">ہلکا زیور</small></button>
+          <button type="button" class="karat k24" data-k="24" role="radio"><span class="coin">24</span><small data-i="k24d">بسکٹ / خالص</small></button>
+          <button type="button" class="karat k22" data-k="22" role="radio"><span class="coin">22</span><small data-i="k22d">عام زیور</small></button>
+          <button type="button" class="karat k21" data-k="21" role="radio"><span class="coin">21</span><small data-i="k21d">زیور</small></button>
+          <button type="button" class="karat k18" data-k="18" role="radio"><span class="coin">18</span><small data-i="k18d">ہلکا زیور</small></button>
         </div>
         <p class="hint" data-i="karat_hint">معلوم نہیں؟ 22 چنیں — زیادہ تر زیور 22 کا ہوتا ہے</p>
       </div>

@@ -240,3 +240,36 @@ footer nav a{margin:0 4px}
   .res-amount{font-size:44px}
 }
 .live-dot.off{background:#b8bfbb;box-shadow:none}
+
+/* ---- compact one-row header: brand | subtitle (centre) | listen + language ---- */
+.top{padding:8px 12px}
+.top-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.brand{gap:8px}
+.brand img{width:32px;height:32px}
+.brand b{font-size:21px;line-height:1.3;white-space:nowrap}
+.top-sub{text-align:center;font-size:13px;opacity:.9;line-height:1.3;min-width:0}
+.top-actions{display:flex;gap:6px;align-items:center}
+.hdr-listen{display:inline-flex;align-items:center;gap:4px;min-height:40px;border:0;border-radius:999px;background:var(--gold);color:#3b2a00;
+  font-weight:700;font-size:14px;padding:4px 12px}
+.lang{min-height:40px;padding:4px 12px;font-size:14px}
+@media (max-width:420px){ .hl-txt{display:none} .hdr-listen{width:40px;padding:0;justify-content:center;font-size:18px} }
+@media (max-width:340px){ .top-sub{display:none} }
+@media (min-width:760px){
+  .top{padding:10px 16px}
+  .brand img{width:40px;height:40px}
+  .brand b{font-size:26px}
+  .top-sub{font-size:16px}
+  .hdr-listen,.lang{font-size:15px;min-height:42px;padding:6px 16px}
+}
+/* tighter input card so the main button is on the first screen */
+.layout{padding:12px}
+.calc-card{padding:16px}
+.field{padding:12px 0}
+.field:first-of-type{padding-top:0;border-top:0}
+.field-label{margin-bottom:8px}
+.hint{margin-top:6px}
+.stepper.big input{min-height:72px}
+.more summary{min-height:36px}
+.result.empty .res-amount{color:#c9cec9;font-size:44px}
+.karat{padding:10px 2px}
+.karat small{font-size:12px;margin-top:4px}
