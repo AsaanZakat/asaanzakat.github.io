@@ -14,14 +14,14 @@
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "سونا ساڑھے 7 تولے سے کم ہے",
-      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", calc_title: "سونے کی زکوٰۃ", listen_short: "طریقہ سنیں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "کاپی کریں", share_zakat: "زکوٰۃ شیئر کریں", more_apps: "انسٹاگرام / مزید", other_apps: "فیس بک، انسٹاگرام اور دوسری ایپس", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
+      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", f_table: "زکوٰۃ ٹیبل", f_guide: "زکوٰۃ گائیڈ", tbl_title: "کتنے تولے سونے پر کتنی زکوٰۃ؟ (2026)", th_tola: "تولے", calc_title: "سونے کی زکوٰۃ", listen_short: "طریقہ سنیں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "کاپی کریں", share_zakat: "زکوٰۃ شیئر کریں", more_apps: "انسٹاگرام / مزید", other_apps: "فیس بک، انسٹاگرام اور دوسری ایپس", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
       help_android: "اوپر کونے میں <b>⋮</b> (تین نقطے) دبائیں، پھر <b>ہوم اسکرین میں شامل کریں</b> (Add to Home screen) دبائیں۔ ویب سائٹ کا نشان آپ کے فون پر آ جائے گا۔",
       help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
       help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
       saved_ok: "✔ ویب سائٹ آپ کے فون میں محفوظ ہو گئی", rate_how: "ریٹ کہاں سے آتا ہے؟", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
       reset: "خودکار ریٹ", share: "واٹس ایپ پر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
-      b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
+      b_weight: "آپ کا کل سونا", b_rate: "ریٹ فی تولہ", b_value: "آپ کے سارے سونے کی قیمت", b_zakat: "زکوٰۃ = قیمت کا 2.5%", b_how: "تولے × ایک تولے کا ریٹ",
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
       src_custom: "✔ آپ کا اپنا ریٹ استعمال ہو رہا ہے", src_note: " · صحیح ریٹ سنار سے پوچھیں", rupees: "روپے",
       not_due_short: "زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
@@ -34,14 +34,14 @@
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "Gold is less than 7.5 tola",
-      say_result: "Hear zakat (Urdu)", calc: "Show zakat", calc_title: "Zakat on gold", listen_short: "How to use", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy", share_zakat: "Share zakat", more_apps: "Instagram / more", other_apps: "Facebook, Instagram & other apps", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
+      say_result: "Hear zakat (Urdu)", calc: "Show zakat", f_table: "Zakat table", f_guide: "Zakat guide", tbl_title: "Zakat for common gold weights (2026)", th_tola: "Tola", calc_title: "Zakat on gold", listen_short: "How to use", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy", share_zakat: "Share zakat", more_apps: "Instagram / more", other_apps: "Facebook, Instagram & other apps", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
       help_android: "Tap <b>⋮</b> (three dots) at the top corner, then <b>Add to Home screen</b>. The site icon will appear on your phone.",
       help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
       help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
       saved_ok: "✔ Website saved on your phone", rate_how: "Where does the rate come from?", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
       reset: "Auto rate", share: "Send on WhatsApp",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
-      b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
+      b_weight: "Your total gold", b_rate: "Rate per tola", b_value: "Value of all your gold", b_zakat: "Zakat = 2.5% of value", b_how: "tola × rate of 1 tola",
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
       src_custom: "✔ Using your own rate", src_note: " · ask your jeweller for the exact rate", rupees: "rupees",
       not_due_short: "No zakat", ex: "e.g. ", lang: "اردو",
@@ -52,7 +52,11 @@
   /* ---------- state ---------- */
   var S = { karat: 22, unit: "tola", tola: 0, masha: 0, ratti: 0, gram: 0, lang: "ur", myRate: null };
   try { Object.assign(S, JSON.parse(localStorage.getItem("zk_state") || "{}")); } catch (e) {}
-  var rate24 = CFG.FALLBACK_RATE_24K || 398436, rateSrc = "fb", rateTime = CFG.FALLBACK_DATE || "";
+  function niceDate(iso) {
+    var d = new Date(iso + "T12:00:00"); if (isNaN(d)) return iso;
+    return d.toLocaleDateString(S.lang === "en" ? "en-GB" : "ur-PK", { day: "numeric", month: "long", year: "numeric" });
+  }
+  var rate24 = CFG.FALLBACK_RATE_24K || 398436, rateSrc = "fb", rateTime = niceDate(CFG.FALLBACK_DATE || "");
 
   function save() { try { localStorage.setItem("zk_state", JSON.stringify(S)); } catch (e) {} }
   function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
@@ -119,15 +123,15 @@
       $("resIcon").textContent = ""; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "—"; $("resWords").textContent = ""; res.classList.add("empty");
     } else if (c.due) {
       res.classList.add("due"); $("resIcon").textContent = "✓"; $("resLabel").textContent = t("res_due");
-      $("resAmount").textContent = "Rs " + fmt(c.z); $("resWords").textContent = urduWords(c.z) + " روپے";
+      $("resAmount").textContent = "Rs " + fmt(c.z); $("resWords").textContent = S.lang === "en" ? "" : urduWords(c.z) + " روپے";
     } else {
       res.classList.add("notdue"); $("resIcon").textContent = "✕"; $("resLabel").textContent = t("res_notdue");
       $("resAmount").textContent = t("not_due_short"); $("resWords").textContent = "";
     }
     var wtxt = (Math.round(c.w * 1000) / 1000) + " " + t("tolas") + (S.unit === "gram" ? " (" + S.gram + " g)" : "");
     $("breakdown").innerHTML = c.w > 0 ?
-      "<dt>" + t("b_weight") + "</dt><dd>" + wtxt + "</dd>" +
-      "<dt>" + t("b_value") + "</dt><dd>Rs " + fmt(c.v) + "</dd>" +
+      "<dt>" + t("b_weight") + "</dt><dd class=\"txt\"><bdi>" + wtxt + "</bdi></dd>" +
+      "<dt>" + t("b_value") + "<small><bdi dir=\"ltr\">" + (Math.round(c.w * 1000) / 1000) + " × Rs " + fmt(c.r) + "</bdi></small></dt><dd>Rs " + fmt(c.v) + "</dd>" +
       (c.due ? "<dt>" + t("b_zakat") + "</dt><dd><b>Rs " + fmt(c.v * RATE) + "</b></dd>" : "") : "";
 
     document.querySelectorAll("[data-z]").forEach(function (td) { var p = td.dataset.z.split(","); td.textContent = fmt(+p[0] * rate24 * +p[1] / 24 * RATE); });
@@ -164,7 +168,7 @@
   document.querySelectorAll(".unit-switch button").forEach(function (b) {
     b.addEventListener("click", function () {
       var w = weightTola(); S.unit = b.dataset.unit;
-      if (S.unit === "gram") S.gram = Math.round(w * TOLA_G * 100) / 100;
+      if (S.unit === "gram") S.gram = Math.round(w * TOLA_G * 1000) / 1000;
       else { var tot = Math.round(w * 96); S.tola = Math.floor(tot / 96); S.masha = Math.floor(tot % 96 / 8); S.ratti = tot % 8; }
       render();
     });
