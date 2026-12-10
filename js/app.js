@@ -209,33 +209,50 @@
 
   /* ---------- share as picture ---------- */
   function makeImage() {
-    var c = calc(), W = 1080, H = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var c = calc(), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var g = cv.getContext("2d"), F = '"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif', N = "Arial,Helvetica,sans-serif";
     var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0b5d36"); bg.addColorStop(1, "#127a48");
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#fff"; roundRect(g, 60, 200, W - 120, 640, 40); g.fill();
     g.textAlign = "center"; g.direction = "rtl";
-    g.fillStyle = "#fff"; g.font = "bold 84px " + F; g.fillText("آسان زکوٰۃ", W / 2, 130);
-    g.fillStyle = "#f3d27a"; g.font = "38px " + F; g.fillText("سونے کی زکوٰۃ کا حساب", W / 2, 180);
-    // coin
-    var cg = g.createRadialGradient(W / 2 - 25, 285, 10, W / 2, 310, 80); cg.addColorStop(0, "#fff4c2"); cg.addColorStop(.6, "#e7b52a"); cg.addColorStop(1, "#b9861a");
-    g.fillStyle = cg; g.beginPath(); g.arc(W / 2, 310, 75, 0, 7); g.fill();
-    g.fillStyle = "#4a3300"; g.font = "bold 64px " + N; g.direction = "ltr"; g.fillText(String(S.karat), W / 2, 332);
-    g.direction = "rtl"; g.fillStyle = "#1d2a22"; g.font = "bold 46px " + F;
+    g.fillStyle = "#fff"; g.font = "bold 80px " + F; g.fillText("آسان زکوٰۃ", W / 2, 120);
+    g.fillStyle = "#f3d27a"; g.font = "36px " + F; g.fillText("سونے کی زکوٰۃ کا حساب", W / 2, 172);
+
+    // summary box: karat, weight, rate, zakat — bold rows
     var wt = Math.round(c.w * 1000) / 1000;
-    g.fillText(S.karat + " کیرٹ  ·  " + wt + " تولے", W / 2, 450);
+    var rows = [
+      ["کیرٹ (قیراط)", S.karat + " K"],
+      ["کل وزن", wt + " تولے"],
+      ["سونے کا ریٹ (1 تولہ)", "Rs " + fmt(c.r)],
+      ["کل زکوٰۃ", c.due ? "Rs " + fmt(c.z) : "زکوٰۃ نہیں"]
+    ];
+    var bx = 60, by = 215, bw = W - 120, rh = 118;
+    g.fillStyle = "#fff"; roundRect(g, bx, by, bw, rh * 4 + 20, 36); g.fill();
+    rows.forEach(function (r, i) {
+      var y = by + 10 + i * rh;
+      if (i === 3) { g.fillStyle = "#e9f6ee"; roundRect(g, bx + 14, y + 6, bw - 28, rh - 12, 24); g.fill(); }
+      else { g.strokeStyle = "#e5dfcd"; g.lineWidth = 2; g.beginPath(); g.moveTo(bx + 40, y + rh); g.lineTo(bx + bw - 40, y + rh); g.stroke(); }
+      g.textAlign = "right"; g.direction = "rtl"; g.fillStyle = "#33423a"; g.font = "bold 44px " + F;
+      g.fillText(r[0], bx + bw - 44, y + 76);
+      g.textAlign = "left"; g.direction = "ltr"; g.fillStyle = i === 3 ? "#0b5d36" : "#1d2a22";
+      g.font = "bold " + (i === 3 ? 58 : 50) + "px " + (/[؀-ۿ]/.test(r[1]) ? F : N);
+      if (/[؀-ۿ]/.test(r[1])) { g.direction = "rtl"; g.textAlign = "left"; }
+      g.fillText(r[1], bx + 44, y + 78);
+    });
+
+    // big amount
+    g.textAlign = "center";
+    var ay = by + rh * 4 + 20 + 40;
+    g.fillStyle = "#fff"; roundRect(g, bx, ay, bw, 330, 36); g.fill();
     if (c.due) {
-      g.fillStyle = "#5d6b62"; g.font = "42px " + F; g.fillText("زکوٰۃ", W / 2, 530);
-      g.fillStyle = "#0b5d36"; g.font = "bold 120px " + N; g.direction = "ltr"; g.fillText("Rs " + fmt(c.z), W / 2, 660);
-      g.direction = "rtl"; g.fillStyle = "#1d2a22"; g.font = "bold 40px " + F; fitText(g, urduWords(c.z) + " روپے", W / 2, 735, W - 180);
+      g.direction = "rtl"; g.fillStyle = "#5d6b62"; g.font = "40px " + F; g.fillText("آپ کی زکوٰۃ", W / 2, ay + 70);
+      g.direction = "ltr"; g.fillStyle = "#0b5d36"; g.font = "bold 124px " + N; g.fillText("Rs " + fmt(c.z), W / 2, ay + 200);
+      g.direction = "rtl"; g.fillStyle = "#1d2a22"; g.font = "bold 40px " + F; fitText(g, urduWords(c.z) + " روپے", W / 2, ay + 280, bw - 80);
     } else {
-      g.fillStyle = "#7b857f"; g.font = "bold 56px " + F; g.fillText("زکوٰۃ فرض نہیں", W / 2, 600);
-      g.font = "36px " + F; g.fillText("سونا ساڑھے سات تولے سے کم ہے", W / 2, 670);
+      g.direction = "rtl"; g.fillStyle = "#5d6b62"; g.font = "bold 72px " + F; g.fillText("زکوٰۃ فرض نہیں", W / 2, ay + 150);
+      g.font = "38px " + F; g.fillText("سونا ساڑھے سات تولے سے کم ہے", W / 2, ay + 230);
     }
-    g.fillStyle = "#5d6b62"; g.font = "30px " + F;
-    g.fillText("ریٹ فی تولہ: Rs " + fmt(c.r) + "   ·   قیمت: Rs " + fmt(c.v), W / 2, 805);
-    g.fillStyle = "#fff"; g.font = "bold 44px " + N; g.direction = "ltr"; g.fillText("asaanzakat.github.io", W / 2, 935);
-    g.direction = "rtl"; g.fillStyle = "#f3d27a"; g.font = "32px " + F; g.fillText("اپنی زکوٰۃ بھی مفت نکالیں · اردو آواز کے ساتھ", W / 2, 995);
+    g.direction = "ltr"; g.fillStyle = "#fff"; g.font = "bold 46px " + N; g.fillText("asaanzakat.github.io", W / 2, H - 120);
+    g.direction = "rtl"; g.fillStyle = "#f3d27a"; g.font = "34px " + F; g.fillText("اپنی زکوٰۃ بھی مفت نکالیں · اردو آواز کے ساتھ", W / 2, H - 62);
     return cv;
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
