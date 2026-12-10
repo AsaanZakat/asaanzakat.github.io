@@ -14,7 +14,7 @@
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "زکوٰۃ فرض نہیں — 7.5 تولے سے کم",
-      say_result: "زکوٰۃ سنیں", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
+      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
       reset: "خودکار ریٹ", share: "زکوٰۃ کی تصویر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
@@ -30,7 +30,7 @@
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "No zakat — less than 7.5 tola",
-      say_result: "Hear zakat (Urdu)", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
+      say_result: "Hear zakat (Urdu)", calc: "Show zakat", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
       reset: "Auto rate", share: "Share zakat as picture",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
@@ -175,12 +175,17 @@
     $(f).addEventListener("input", function () { var v = parseFloat(this.value); S[f] = isNaN(v) ? 0 : Math.max(0, Math.min(LIM[f], v)); render(); });
     $(f).addEventListener("focus", function () { this.select(); });
   });
+  function showResult(speak) {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 250);
+    if (speak) sayResult();
+  }
+  $("calcBtn").addEventListener("click", function () { showResult(true); });
   /* Enter / Done on the keyboard: close it and show the zakat amount */
   ["tola", "masha", "ratti", "gram", "myRate"].forEach(function (f) {
     $(f).addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
-      e.preventDefault(); this.blur();
-      setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 250);
+      e.preventDefault(); showResult(false);
     });
   });
   $("myRate").addEventListener("input", function () { var v = parseFloat(this.value); S.myRate = v > 1000 ? v : null; render(); });
@@ -188,13 +193,13 @@
   $("langBtn").addEventListener("click", function () { S.lang = S.lang === "ur" ? "en" : "ur"; applyLang(); });
   $("introBtn").addEventListener("click", function () { play(["intro"]); });
   document.querySelectorAll("[data-say]").forEach(function (b) { b.addEventListener("click", function () { play([b.dataset.say]); }); });
-  $("sayBtn").addEventListener("click", function () {
-    if (cur) { stopAudio(); return; }
+  $("sayBtn").addEventListener("click", function () { if (cur) { stopAudio(); return; } sayResult(); });
+  function sayResult() {
     var c = calc();
     if (c.w <= 0) play(["zero"]);
     else if (!c.due) play(["not_due"]);
     else play(["res_pre"].concat(numClips(c.z), ["res_post"]));
-  });
+  }
 
   /* ---------- share as picture ---------- */
   function makeImage() {

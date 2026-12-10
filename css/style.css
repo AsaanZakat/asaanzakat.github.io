@@ -80,6 +80,10 @@ main{min-width:0;max-width:640px;width:100%;flex:1 1 640px}
 .more{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .more summary{color:var(--green2);font-weight:700;cursor:pointer;font-size:17px}
 
+.calc-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 16px;
+  background:var(--green);color:#fff;border:0;border-radius:var(--radius);padding:16px;font-size:26px;font-weight:800;
+  box-shadow:0 3px 0 #073f24}
+.calc-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #073f24}
 .result{text-align:center;border:3px solid var(--line);transition:border-color .2s,background .2s}
 .result.due{border-color:var(--green);background:linear-gradient(#f0faf4,#fff)}
 .result.notdue{border-color:#9aa39d;background:#f4f5f4}
