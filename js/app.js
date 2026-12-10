@@ -19,7 +19,7 @@
       help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
       help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
       saved_ok: "✔ ویب سائٹ آپ کے فون میں محفوظ ہو گئی", rate_how: "ریٹ کہاں سے آتا ہے؟", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
-      reset: "خودکار ریٹ", share: "شیئر کریں",
+      reset: "خودکار ریٹ", share: "واٹس ایپ پر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
@@ -39,7 +39,7 @@
       help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
       help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
       saved_ok: "✔ Website saved on your phone", rate_how: "Where does the rate come from?", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
-      reset: "Auto rate", share: "Share",
+      reset: "Auto rate", share: "Send on WhatsApp",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
@@ -207,10 +207,7 @@
     $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
     $("shareUrl").textContent = url; $("shareSheet").hidden = false;
   }
-  $("siteShare").addEventListener("click", function () {
-    if (navigator.share) { navigator.share({ title: t("title"), text: t("wa"), url: siteUrl() }).catch(function () {}); }
-    else openShareSheet();
-  });
+  $("siteShare").addEventListener("click", function () { location.href = waLink(t("wa") + " " + siteUrl()); });
   $("shCopy").addEventListener("click", function () {
     var url = siteUrl(), done = function () { $("shCopy").lastChild.textContent = t("copied"); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
@@ -328,22 +325,14 @@
     return S.karat + "K · " + (Math.round(c.w * 1000) / 1000) + (S.lang === "en" ? " tola" : " تولے") + " · " + line + "\n" + t("wa") + " " + url;
   }
   function waFallback(text) { location.href = "https://wa.me/?text=" + encodeURIComponent(text); }
-  // One share button: picture + text through the phone's share menu (WhatsApp contacts appear there).
-  // Everything is prepared synchronously so the share call stays inside the tap.
-  $("imgShare").addEventListener("click", function () {
-    if (calc().w <= 0) { play(["zero"]); $("tola").focus(); return; }
-    var text = summaryText(), file = null;
-    try { file = dataURLtoFile(makeImage().toDataURL("image/jpeg", 0.9), "asaan-zakat.jpg"); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], text: text }).catch(function (err) {
-        if (err && err.name === "AbortError") return;            // user closed the menu
-        if (navigator.share) navigator.share({ text: text }).catch(function () {}); else waFallback(text);
-      });
-    } else if (navigator.share) {
-      navigator.share({ text: text }).catch(function () {});
-    } else {
-      waFallback(text);
-    }
+  // Share = plain WhatsApp link. On phones it opens WhatsApp straight to the contact list.
+  function waLink(text) {
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    return (mobile ? "https://wa.me/?text=" : "https://web.whatsapp.com/send?text=") + encodeURIComponent(text);
+  }
+  $("imgShare").addEventListener("click", function (e) {
+    if (calc().w <= 0) { e.preventDefault(); play(["zero"]); $("tola").focus(); return; }
+    this.href = waLink(summaryText());
   });
 
   /* ---------- live rate ---------- */
