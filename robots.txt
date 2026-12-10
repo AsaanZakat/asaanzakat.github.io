@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: __SITE_URL__sitemap.xml
+Sitemap: https://asaanzakat.github.io/sitemap.xml
