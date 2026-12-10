@@ -8,7 +8,7 @@
   var UR_NUM = "ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ تیرہ چودہ پندرہ سولہ سترہ اٹھارہ انیس بیس اکیس بائیس تئیس چوبیس پچیس چھبیس ستائیس اٹھائیس انتیس تیس اکتیس بتیس تینتیس چونتیس پینتیس چھتیس سینتیس اڑتیس انتالیس چالیس اکتالیس بیالیس تینتالیس چوالیس پینتالیس چھیالیس سینتالیس اڑتالیس انچاس پچاس اکیاون باون ترپن چون پچپن چھپن ستاون اٹھاون انسٹھ ساٹھ اکسٹھ باسٹھ تریسٹھ چونسٹھ پینسٹھ چھیاسٹھ سڑسٹھ اڑسٹھ انہتر ستر اکہتر بہتر تہتر چوہتر پچہتر چھہتر ستتر اٹھہتر اناسی اسی اکیاسی بیاسی تراسی چوراسی پچاسی چھیاسی ستاسی اٹھاسی نواسی نوے اکانوے بانوے ترانوے چورانوے پچانوے چھیانوے ستانوے اٹھانوے ننانوے".split(" ");
   var T = {
     ur: {
-      title: "زکوٰۃ کیلکولیٹر", subtitle: "سونے کی زکوٰۃ — آسان طریقہ", listen: "سنیں کہ کیسے استعمال کریں",
+      title: "آسان زکوٰۃ", subtitle: "سونے کی زکوٰۃ کا کیلکولیٹر", listen: "سنیں کہ کیسے استعمال کریں",
       q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
       karat_hint: "معلوم نہیں؟ 22 کیرٹ چنیں — زیادہ تر زیور 22 کیرٹ کا ہوتا ہے۔",
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
@@ -24,7 +24,7 @@
       wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:"
     },
     en: {
-      title: "Zakat Calculator", subtitle: "Gold zakat — made easy", listen: "Listen: how to use (Urdu)",
+      title: "Asaan Zakat", subtitle: "Gold zakat calculator", listen: "Listen: how to use (Urdu)",
       q_karat: "What karat is your gold?", karat: "Karat", k24d: "Bar / pure", k22d: "Most jewellery", k21d: "Jewellery", k18d: "Light jewellery",
       karat_hint: "Not sure? Choose 22 karat — most jewellery is 22K.",
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
