@@ -19,7 +19,7 @@
       help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
       help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
       saved_ok: "✔ ویب سائٹ آپ کے فون میں محفوظ ہو گئی", rate_how: "ریٹ کہاں سے آتا ہے؟", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
-      reset: "خودکار ریٹ", share: "زکوٰۃ کی تصویر بھیجیں",
+      reset: "خودکار ریٹ", share: "شیئر کریں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
@@ -39,7 +39,7 @@
       help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
       help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
       saved_ok: "✔ Website saved on your phone", rate_how: "Where does the rate come from?", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
-      reset: "Auto rate", share: "Share zakat as picture",
+      reset: "Auto rate", share: "Share",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
@@ -316,20 +316,34 @@
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function fitText(g, txt, x, y, max) { var size = 40; while (g.measureText(txt).width > max && size > 22) { size -= 2; g.font = "bold " + size + 'px "Noto Naskh Arabic",Tahoma,sans-serif'; } g.fillText(txt, x, y); }
+  function dataURLtoFile(d, name) {
+    var parts = d.split(","), mime = parts[0].match(/:(.*?);/)[1], bin = atob(parts[1]), n = bin.length, u8 = new Uint8Array(n);
+    while (n--) u8[n] = bin.charCodeAt(n);
+    return new File([u8], name, { type: mime });
+  }
+  function summaryText() {
+    var c = calc(), url = location.origin + location.pathname;
+    var line = c.due ? "زکوٰۃ: Rs " + fmt(c.z) : "زکوٰۃ نہیں (7.5 تولے سے کم)";
+    if (S.lang === "en") line = c.due ? "Zakat: Rs " + fmt(c.z) : "No zakat (less than 7.5 tola)";
+    return S.karat + "K · " + (Math.round(c.w * 1000) / 1000) + (S.lang === "en" ? " tola" : " تولے") + " · " + line + "\n" + t("wa") + " " + url;
+  }
+  function waFallback(text) { location.href = "https://wa.me/?text=" + encodeURIComponent(text); }
+  // One share button: picture + text through the phone's share menu (WhatsApp contacts appear there).
+  // Everything is prepared synchronously so the share call stays inside the tap.
   $("imgShare").addEventListener("click", function () {
     if (calc().w <= 0) { play(["zero"]); $("tola").focus(); return; }
-    var url = location.origin + location.pathname;
-    makeImage().toBlob(function (blob) {
-      var file = new File([blob], "zakat.png", { type: "image/png" });
-      var text = t("wa") + " " + url;
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], text: text }).catch(function () {});
-      } else {
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zakat.png";
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-      }
-    }, "image/png");
+    var text = summaryText(), file = null;
+    try { file = dataURLtoFile(makeImage().toDataURL("image/jpeg", 0.9), "asaan-zakat.jpg"); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: text }).catch(function (err) {
+        if (err && err.name === "AbortError") return;            // user closed the menu
+        if (navigator.share) navigator.share({ text: text }).catch(function () {}); else waFallback(text);
+      });
+    } else if (navigator.share) {
+      navigator.share({ text: text }).catch(function () {});
+    } else {
+      waFallback(text);
+    }
   });
 
   /* ---------- live rate ---------- */
