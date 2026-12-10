@@ -290,3 +290,13 @@ footer nav a{display:inline-block;padding:10px 6px}
 .pic-hint{margin:12px 0 0;text-align:center;color:#5d6b62;font-size:15px;line-height:1.7}
 #picSheet .sheet{max-height:94vh;overflow:auto}
 #picSave{text-decoration:none}
+/* zakat amount highlight: gold panel, like a receipt total */
+.res-hero{margin:12px 0 4px;padding:12px 12px 14px;border-radius:20px;border:2px solid transparent}
+.result.due .res-hero{background:linear-gradient(180deg,#fff8e3,#fbefc8);border-color:var(--gold);box-shadow:0 4px 14px rgba(217,165,33,.28)}
+.result.due .res-amount{margin:0;color:var(--primary)}
+.result.due .res-words{color:#5a4100}
+.result.notdue .res-hero{background:#f1f2ef}
+.res-hero.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.res-hero.pop{animation:none}}
+.result.due .res-amount{white-space:nowrap;overflow:hidden;word-break:normal}

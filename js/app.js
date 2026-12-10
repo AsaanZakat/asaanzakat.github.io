@@ -123,7 +123,9 @@
       $("resIcon").textContent = ""; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "—"; $("resWords").textContent = ""; res.classList.add("empty");
     } else if (c.due) {
       res.classList.add("due"); $("resIcon").textContent = "✓"; $("resLabel").textContent = t("res_due");
-      $("resAmount").textContent = "Rs " + fmt(c.z); $("resWords").textContent = S.lang === "en" ? "" : urduWords(c.z) + " روپے";
+      var nz = "Rs " + fmt(c.z);
+      if ($("resAmount").textContent !== nz) { var h = $("resHero"); h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop"); }
+      $("resAmount").textContent = nz; fitAmount(); $("resWords").textContent = S.lang === "en" ? "" : urduWords(c.z) + " روپے";
     } else {
       res.classList.add("notdue"); $("resIcon").textContent = "✕"; $("resLabel").textContent = t("res_notdue");
       $("resAmount").textContent = t("not_due_short"); $("resWords").textContent = "";
@@ -384,6 +386,14 @@
   $("picSave").addEventListener("click", function () {
     var a = this; setTimeout(function () { a.lastElementChild.textContent = t("pic_saved"); }, 300);
   });
+
+  // keep the zakat amount on one line: shrink the font only if it does not fit
+  function fitAmount() {
+    var a = $("resAmount"); a.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(a).fontSize);
+    while (a.scrollWidth > a.clientWidth && size > 26) { size -= 2; a.style.fontSize = size + "px"; }
+  }
+  window.addEventListener("resize", function () { if ($("result").classList.contains("due")) fitAmount(); });
 
   /* ---------- live rate ---------- */
   function setRate(r24, src, when) { rate24 = r24; rateSrc = src; rateTime = when; render(); }
