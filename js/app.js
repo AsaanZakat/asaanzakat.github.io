@@ -1,0 +1,221 @@
+(function () {
+  "use strict";
+  var TOLA_G = 11.6638038, OZ_G = 31.1034768, NISAB_TOLA = 7.5, RATE = 0.025;
+  var CFG = window.SITE || {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- text ---------- */
+  var UR_NUM = "ایک دو تین چار پانچ چھ سات آٹھ نو دس گیارہ بارہ تیرہ چودہ پندرہ سولہ سترہ اٹھارہ انیس بیس اکیس بائیس تئیس چوبیس پچیس چھبیس ستائیس اٹھائیس انتیس تیس اکتیس بتیس تینتیس چونتیس پینتیس چھتیس سینتیس اڑتیس انتالیس چالیس اکتالیس بیالیس تینتالیس چوالیس پینتالیس چھیالیس سینتالیس اڑتالیس انچاس پچاس اکیاون باون ترپن چون پچپن چھپن ستاون اٹھاون انسٹھ ساٹھ اکسٹھ باسٹھ تریسٹھ چونسٹھ پینسٹھ چھیاسٹھ سڑسٹھ اڑسٹھ انہتر ستر اکہتر بہتر تہتر چوہتر پچہتر چھہتر ستتر اٹھہتر اناسی اسی اکیاسی بیاسی تراسی چوراسی پچاسی چھیاسی ستاسی اٹھاسی نواسی نوے اکانوے بانوے ترانوے چورانوے پچانوے چھیانوے ستانوے اٹھانوے ننانوے".split(" ");
+  var T = {
+    ur: {
+      title: "زکوٰۃ کیلکولیٹر", subtitle: "سونے کی زکوٰۃ — آسان طریقہ", listen: "سنیں کہ کیسے استعمال کریں",
+      q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
+      karat_hint: "معلوم نہیں؟ 22 کیرٹ چنیں — زیادہ تر زیور 22 کیرٹ کا ہوتا ہے۔",
+      q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
+      more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
+      res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "زکوٰۃ فرض نہیں — 7.5 تولے سے کم",
+      say_result: "زکوٰۃ سنیں", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
+      reset: "خودکار ریٹ", share: "واٹس ایپ پر بھیجیں",
+      disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
+      b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
+      tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
+      src_custom: "✔ آپ کا اپنا ریٹ استعمال ہو رہا ہے", src_note: " · صحیح ریٹ سنار سے پوچھیں", rupees: "روپے",
+      not_due_short: "صرف سونے پر زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
+      wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:"
+    },
+    en: {
+      title: "Zakat Calculator", subtitle: "Gold zakat — made easy", listen: "Listen: how to use (Urdu)",
+      q_karat: "What karat is your gold?", karat: "Karat", k24d: "Bar / pure", k22d: "Most jewellery", k21d: "Jewellery", k18d: "Light jewellery",
+      karat_hint: "Not sure? Choose 22 karat — most jewellery is 22K.",
+      q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
+      more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
+      res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "No zakat — less than 7.5 tola",
+      say_result: "Hear zakat (Urdu)", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
+      reset: "Auto rate", share: "Share on WhatsApp",
+      disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
+      b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
+      tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
+      src_custom: "✔ Using your own rate", src_note: " · ask your jeweller for the exact rate", rupees: "rupees",
+      not_due_short: "No zakat on gold alone", ex: "e.g. ", lang: "اردو",
+      wa: "I calculated zakat on my gold with this easy calculator. Try it:"
+    }
+  };
+
+  /* ---------- state ---------- */
+  var S = { karat: 22, unit: "tola", tola: 0, masha: 0, ratti: 0, gram: 0, lang: "ur", myRate: null };
+  try { Object.assign(S, JSON.parse(localStorage.getItem("zk_state") || "{}")); } catch (e) {}
+  var rate24 = CFG.FALLBACK_RATE_24K || 398436, rateSrc = "fb", rateTime = CFG.FALLBACK_DATE || "";
+
+  function save() { try { localStorage.setItem("zk_state", JSON.stringify(S)); } catch (e) {} }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function t(k) { return (T[S.lang] && T[S.lang][k]) || T.ur[k] || ""; }
+
+  function urduWords(n) {
+    n = Math.round(n); if (n === 0) return "صفر";
+    var out = [];
+    var cr = Math.floor(n / 1e7), lk = Math.floor(n % 1e7 / 1e5), hz = Math.floor(n % 1e5 / 1e3), sa = Math.floor(n % 1e3 / 100), r = n % 100;
+    if (cr) out.push(urduWords(cr), "کروڑ");
+    if (lk) out.push(UR_NUM[lk - 1], "لاکھ");
+    if (hz) out.push(UR_NUM[hz - 1], "ہزار");
+    if (sa) out.push(UR_NUM[sa - 1], "سو");
+    if (r) out.push(UR_NUM[r - 1]);
+    return out.join(" ");
+  }
+  function numClips(n) {
+    n = Math.round(n); var c = [];
+    var cr = Math.floor(n / 1e7), lk = Math.floor(n % 1e7 / 1e5), hz = Math.floor(n % 1e5 / 1e3), sa = Math.floor(n % 1e3 / 100), r = n % 100;
+    if (cr) c = c.concat(numClips(cr), ["crore"]);
+    if (lk) c.push("n" + lk, "lakh");
+    if (hz) c.push("n" + hz, "hazar");
+    if (sa) c.push("n" + sa, "sau");
+    if (r) c.push("n" + r);
+    return c;
+  }
+
+  /* ---------- audio ---------- */
+  var queue = [], cur = null, cache = {};
+  function clip(name) { if (!cache[name]) { cache[name] = new Audio("audio/" + name + ".mp3"); cache[name].preload = "auto"; } return cache[name]; }
+  function stopAudio() { queue = []; if (cur) { cur.pause(); cur.currentTime = 0; } cur = null; $("sayBtn").classList.remove("playing"); }
+  function play(names) {
+    stopAudio(); queue = names.slice(); names.forEach(clip);
+    $("sayBtn").classList.add("playing"); next();
+  }
+  function next() {
+    if (!queue.length) { cur = null; $("sayBtn").classList.remove("playing"); return; }
+    cur = clip(queue.shift()); cur.currentTime = 0;
+    cur.onended = next; cur.onerror = next;
+    var p = cur.play(); if (p && p.catch) p.catch(next);
+  }
+
+  /* ---------- calc ---------- */
+  function weightTola() {
+    return S.unit === "gram" ? (+S.gram || 0) / TOLA_G : (+S.tola || 0) + (+S.masha || 0) / 12 + (+S.ratti || 0) / 96;
+  }
+  function rateK() { return S.myRate ? +S.myRate : rate24 * S.karat / 24; }
+  function calc() {
+    var w = weightTola(), r = rateK(), v = w * r, z = v * RATE;
+    return { w: w, r: r, v: v, z: Math.round(z), due: w >= NISAB_TOLA - 1e-9 };
+  }
+
+  function render() {
+    var c = calc(), res = $("result");
+    document.querySelectorAll(".karat").forEach(function (b) { b.setAttribute("aria-checked", +b.dataset.k === S.karat ? "true" : "false"); });
+    document.querySelectorAll(".unit-switch button").forEach(function (b) { b.classList.toggle("on", b.dataset.unit === S.unit); });
+    $("tolaBox").hidden = S.unit !== "tola"; $("gramBox").hidden = S.unit !== "gram";
+    ["tola", "masha", "ratti", "gram"].forEach(function (f) { var el = $(f); if (document.activeElement !== el) el.value = S[f]; });
+
+    res.classList.remove("due", "notdue");
+    if (c.w <= 0) {
+      $("resIcon").textContent = "✋"; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "Rs 0"; $("resWords").textContent = "";
+    } else if (c.due) {
+      res.classList.add("due"); $("resIcon").textContent = "✅"; $("resLabel").textContent = t("res_due");
+      $("resAmount").textContent = "Rs " + fmt(c.z); $("resWords").textContent = urduWords(c.z) + " روپے";
+    } else {
+      res.classList.add("notdue"); $("resIcon").textContent = "❌"; $("resLabel").textContent = t("res_notdue");
+      $("resAmount").textContent = t("not_due_short"); $("resWords").textContent = "";
+    }
+    var wtxt = (Math.round(c.w * 1000) / 1000) + " " + t("tolas") + (S.unit === "gram" ? " (" + S.gram + " g)" : "");
+    $("breakdown").innerHTML = c.w > 0 ?
+      "<dt>" + t("b_weight") + "</dt><dd>" + wtxt + "</dd>" +
+      "<dt>" + t("b_rate") + " (" + S.karat + "K)</dt><dd>Rs " + fmt(c.r) + "</dd>" +
+      "<dt>" + t("b_value") + "</dt><dd>Rs " + fmt(c.v) + "</dd>" +
+      "<dt>" + t("b_zakat") + "</dt><dd><b>Rs " + fmt(c.v * RATE) + "</b></dd>" : "";
+
+    $("rateKLabel").textContent = S.karat + " " + t("karat") + " · " + t("one_tola");
+    $("rateK").textContent = "Rs " + fmt(c.r);
+    var src = $("rateSrc");
+    if (S.myRate) { src.textContent = t("src_custom"); src.classList.add("custom"); }
+    else { src.textContent = (rateSrc === "live" ? t("src_live") : t("src_fb")) + rateTime + t("src_note"); src.classList.remove("custom"); }
+    $("myRate").placeholder = t("ex") + fmt(rate24 * S.karat / 24);
+    if (document.activeElement !== $("myRate")) $("myRate").value = S.myRate || "";
+
+    var url = location.href.split("#")[0];
+    $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(t("wa") + " " + url);
+    save();
+  }
+
+  /* ---------- language ---------- */
+  function applyLang() {
+    var en = S.lang === "en";
+    document.documentElement.lang = en ? "en" : "ur";
+    document.documentElement.dir = en ? "ltr" : "rtl";
+    document.querySelectorAll("[data-i]").forEach(function (el) { el.textContent = t(el.dataset.i); });
+    $("langBtn").textContent = t("lang");
+    render();
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll(".karat").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (S.myRate) S.myRate = Math.round(S.myRate * (+b.dataset.k) / S.karat); // keep same purity price
+      S.karat = +b.dataset.k; render(); play(["k" + S.karat]);
+    });
+  });
+  document.querySelectorAll(".unit-switch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var w = weightTola(); S.unit = b.dataset.unit;
+      if (S.unit === "gram") S.gram = Math.round(w * TOLA_G * 100) / 100;
+      else { var tot = Math.round(w * 96); S.tola = Math.floor(tot / 96); S.masha = Math.floor(tot % 96 / 8); S.ratti = tot % 8; }
+      render();
+    });
+  });
+  var LIM = { tola: 9999, masha: 11, ratti: 7, gram: 99999 };
+  function bump(f, d) {
+    var v = Math.max(0, Math.min(LIM[f], Math.round(((+S[f] || 0) + d) * 100) / 100));
+    if (f === "gram" && d) v = Math.max(0, Math.round((+S.gram || 0) + d));
+    S[f] = v; render();
+  }
+  document.querySelectorAll(".pm").forEach(function (b) {
+    var timer, rep;
+    function start(e) { e.preventDefault(); bump(b.dataset.f, +b.dataset.d); timer = setTimeout(function () { rep = setInterval(function () { bump(b.dataset.f, +b.dataset.d); }, 110); }, 450); }
+    function end() { clearTimeout(timer); clearInterval(rep); }
+    b.addEventListener("pointerdown", start);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, end); });
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bump(b.dataset.f, +b.dataset.d); } });
+  });
+  ["tola", "masha", "ratti", "gram"].forEach(function (f) {
+    $(f).addEventListener("input", function () { var v = parseFloat(this.value); S[f] = isNaN(v) ? 0 : Math.max(0, Math.min(LIM[f], v)); render(); });
+    $(f).addEventListener("focus", function () { this.select(); });
+  });
+  $("myRate").addEventListener("input", function () { var v = parseFloat(this.value); S.myRate = v > 1000 ? v : null; render(); });
+  $("resetRate").addEventListener("click", function () { S.myRate = null; $("myRate").value = ""; render(); });
+  $("langBtn").addEventListener("click", function () { S.lang = S.lang === "ur" ? "en" : "ur"; applyLang(); });
+  $("introBtn").addEventListener("click", function () { play(["intro"]); });
+  document.querySelectorAll("[data-say]").forEach(function (b) { b.addEventListener("click", function () { play([b.dataset.say]); }); });
+  $("sayBtn").addEventListener("click", function () {
+    if (cur) { stopAudio(); return; }
+    var c = calc();
+    if (c.w <= 0) play(["zero"]);
+    else if (!c.due) play(["not_due"]);
+    else play(["res_pre"].concat(numClips(c.z), ["res_post"]));
+  });
+
+  /* ---------- live rate ---------- */
+  function setRate(r24, src, when) { rate24 = r24; rateSrc = src; rateTime = when; render(); }
+  function fetchJSON(u) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { ctl && ctl.abort(); }, 8000);
+    return fetch(u, ctl ? { signal: ctl.signal } : {}).then(function (r) { clearTimeout(to); if (!r.ok) throw 0; return r.json(); });
+  }
+  function loadRate() {
+    try {
+      var c = JSON.parse(localStorage.getItem("zk_rate") || "null");
+      if (c && c.r > 50000) { setRate(c.r, "live", c.when); if (Date.now() - c.ts < 3 * 3600e3) return; }
+    } catch (e) {}
+    Promise.all([fetchJSON("https://api.gold-api.com/price/XAU"), fetchJSON("https://open.er-api.com/v6/latest/USD")])
+      .then(function (a) {
+        var usdOz = +a[0].price, pkr = +(a[1].rates && a[1].rates.PKR);
+        if (!(usdOz > 500 && pkr > 100)) throw 0;
+        var r = usdOz / OZ_G * TOLA_G * pkr * (CFG.RATE_ADJUST || 1);
+        if (r < 100000 || r > 5000000) throw 0;
+        var when = new Date().toLocaleString(S.lang === "en" ? "en-GB" : "ur-PK", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+        r = Math.round(r);
+        try { localStorage.setItem("zk_rate", JSON.stringify({ r: r, when: when, ts: Date.now() })); } catch (e) {}
+        setRate(r, "live", when);
+      }).catch(function () { /* keep fallback or cached rate */ });
+  }
+
+  applyLang();
+  loadRate();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
