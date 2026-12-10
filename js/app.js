@@ -220,15 +220,14 @@
   function doInstall() {
     if (installEvt) {
       installEvt.prompt();
-      installEvt.userChoice.then(function (r) { installEvt = null; $("hdrInstall").hidden = true; hideBar(r.outcome !== "accepted"); });
+      installEvt.userChoice.then(function (r) { installEvt = null; hideBar(r.outcome !== "accepted"); });
       return;
     }
     hideBar(false);
     showHelp(isIOS ? t("help_ios") : isAndroid ? t("help_android") : t("help_pc"));
   }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; $("hdrInstall").hidden = false; });
-  window.addEventListener("appinstalled", function () { installEvt = null; $("hdrInstall").hidden = true; hideBar(false); showHelp(t("saved_ok")); });
-  $("hdrInstall").addEventListener("click", doInstall);
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; });
+  window.addEventListener("appinstalled", function () { installEvt = null; hideBar(false); showHelp(t("saved_ok")); });
   $("siteSave").addEventListener("click", doInstall);
 
   // Install banner: only after the user has calculated zakat once, never on first load; snoozed 14 days if closed
