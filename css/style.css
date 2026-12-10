@@ -238,3 +238,21 @@ html[lang=en] .only-ur, html[lang=ur] .only-en{display:none}
   .brand small{font-size:16px}
   .lang{font-size:17px;padding:8px 20px}
 }
+
+/* ===== Desktop: two-column app layout ===== */
+@media (min-width:960px){
+  .layout{max-width:1120px}
+  main{max-width:1040px;flex-basis:1040px}
+  .top-in{max-width:1040px}
+  .app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .col-out{position:sticky;top:96px}
+  .app-grid .card{margin-bottom:20px}
+  .res-amount{font-size:60px}
+  .info, .faq, .rate-info, .seo{max-width:1040px}
+  main > article, main > section.rate-info{margin-left:auto;margin-right:auto}
+  .stepper.big input{font-size:56px}
+}
+@media (min-width:1180px){ .layout{max-width:1280px} }   /* room for side ads once AdSense is on */
+.lang{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

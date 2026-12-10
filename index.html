@@ -28,6 +28,9 @@
 
 <link rel="preconnect" href="https://api.gold-api.com">
 <link rel="preconnect" href="https://open.er-api.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -68,6 +71,8 @@
   <main>
     <h1 class="sr-only">زکوٰۃ کیلکولیٹر پاکستان — Zakat Calculator Pakistan for Gold (Tola &amp; Karat)</h1>
 
+    <div class="app-grid">
+    <div class="col-in">
     <button class="listen-all" id="introBtn" type="button">
       <span class="spk" aria-hidden="true">🔊</span><span data-i="listen">سنیں کہ کیسے استعمال کریں</span>
     </button>
@@ -135,6 +140,8 @@
 
     <button type="button" id="calcBtn" class="calc-btn"><span aria-hidden="true">✔</span> <span data-i="calc">زکوٰۃ دیکھیں</span></button>
 
+    </div>
+    <div class="col-out">
     <!-- RESULT -->
     <section class="card result" id="result" aria-live="polite">
       <div class="res-icon" id="resIcon" aria-hidden="true">✋</div>
@@ -180,6 +187,8 @@
     </section>
 
 
+    </div>
+    </div>
     <div class="ad-inline" aria-label="Advertisement"><div class="ad-label">اشتہار · Ad</div><div class="ad-box" data-ad="inline"></div></div>
 
     <!-- CONTENT FOR SEO + HELP -->
