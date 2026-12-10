@@ -9,7 +9,7 @@
   var T = {
     ur: {
       title: "آسان زکوٰۃ", subtitle: "سونے کی زکوٰۃ کا کیلکولیٹر", listen: "سنیں کہ کیسے استعمال کریں",
-      q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
+      q_karat: "سونا کتنے کیرٹ (قیراط) کا ہے؟", karat: "کیرٹ", karat_coin: "کیرٹ\n(قیراط)", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
       karat_hint: "معلوم نہیں؟ 22 کیرٹ چنیں — زیادہ تر زیور 22 کیرٹ کا ہوتا ہے۔",
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
@@ -25,7 +25,7 @@
     },
     en: {
       title: "Asaan Zakat", subtitle: "Gold zakat calculator", listen: "Listen: how to use (Urdu)",
-      q_karat: "What karat is your gold?", karat: "Karat", k24d: "Bar / pure", k22d: "Most jewellery", k21d: "Jewellery", k18d: "Light jewellery",
+      q_karat: "What karat is your gold?", karat: "Karat", karat_coin: "Karat", k24d: "Bar / pure", k22d: "Most jewellery", k21d: "Jewellery", k18d: "Light jewellery",
       karat_hint: "Not sure? Choose 22 karat — most jewellery is 22K.",
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
