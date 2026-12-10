@@ -141,3 +141,23 @@ footer nav a{margin:0 4px}
   .stepper.big input{font-size:42px}
   .res-amount{font-size:42px}
 }
+
+/* UX review fixes */
+.result{scroll-margin-top:80px}
+.card{padding:14px}
+.step-head{margin-bottom:10px}
+.step-head h2{font-size:22px;line-height:1.5}
+.karat{padding:8px 2px}
+.stepper input.nudge{border-color:var(--red);box-shadow:0 0 0 4px rgba(179,38,30,.25);animation:shake .4s 2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.result.notdue .res-amount{font-size:44px;color:#5d6b62}
+.listen-all{padding:10px;margin-bottom:12px}
+.tbl-wrap{overflow-x:auto}
+.ztable{border-collapse:collapse;width:100%;font-size:17px;margin:6px 0 14px}
+.ztable th,.ztable td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.ztable th{background:#e9f6ee;color:var(--green)}
+.ztable td{direction:ltr;font-family:system-ui,Arial,sans-serif}
+.tags{font-size:14px;color:var(--muted)}
+.result .share-row{margin:10px 0 4px}
+.result .wa{border:0;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+[hidden]{display:none!important}

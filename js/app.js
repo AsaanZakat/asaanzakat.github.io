@@ -9,18 +9,18 @@
   var T = {
     ur: {
       title: "آسان زکوٰۃ", subtitle: "سونے کی زکوٰۃ کا کیلکولیٹر", listen: "سنیں کہ کیسے استعمال کریں",
-      q_karat: "سونا کتنے کیرٹ (قیراط) کا ہے؟", karat: "کیرٹ", karat_coin: "کیرٹ\n(قیراط)", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
-      karat_hint: "معلوم نہیں؟ 22 کیرٹ چنیں — زیادہ تر زیور 22 کیرٹ کا ہوتا ہے۔",
+      q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", karat_coin: "کیرٹ\n(قیراط)", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
+      karat_hint: "معلوم نہیں؟ 22 چنیں — زیادہ تر زیور 22 کا ہوتا ہے",
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
-      res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "زکوٰۃ فرض نہیں — 7.5 تولے سے کم",
+      res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "سونا ساڑھے 7 تولے سے کم ہے",
       say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
       reset: "خودکار ریٹ", share: "زکوٰۃ کی تصویر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
       src_custom: "✔ آپ کا اپنا ریٹ استعمال ہو رہا ہے", src_note: " · صحیح ریٹ سنار سے پوچھیں", rupees: "روپے",
-      not_due_short: "صرف سونے پر زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
+      not_due_short: "زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
       wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:"
     },
     en: {
@@ -29,14 +29,14 @@
       karat_hint: "Not sure? Choose 22 karat — most jewellery is 22K.",
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
-      res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "No zakat — less than 7.5 tola",
+      res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "Gold is less than 7.5 tola",
       say_result: "Hear zakat (Urdu)", calc: "Show zakat", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
       reset: "Auto rate", share: "Share zakat as picture",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
       src_custom: "✔ Using your own rate", src_note: " · ask your jeweller for the exact rate", rupees: "rupees",
-      not_due_short: "No zakat on gold alone", ex: "e.g. ", lang: "اردو",
+      not_due_short: "No zakat", ex: "e.g. ", lang: "اردو",
       wa: "I calculated zakat on my gold with this easy calculator. Try it:"
     }
   };
@@ -105,6 +105,7 @@
     ["tola", "masha", "ratti", "gram"].forEach(function (f) { var el = $(f); if (document.activeElement !== el) el.value = S[f]; });
 
     res.classList.remove("due", "notdue");
+    $("imgShare").hidden = c.w <= 0; $("sayBtn").hidden = false;
     if (c.w <= 0) {
       $("resIcon").textContent = "✋"; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "Rs 0"; $("resWords").textContent = "";
     } else if (c.due) {
@@ -119,8 +120,10 @@
       "<dt>" + t("b_weight") + "</dt><dd>" + wtxt + "</dd>" +
       "<dt>" + t("b_rate") + " (" + S.karat + "K)</dt><dd>Rs " + fmt(c.r) + "</dd>" +
       "<dt>" + t("b_value") + "</dt><dd>Rs " + fmt(c.v) + "</dd>" +
-      "<dt>" + t("b_zakat") + "</dt><dd><b>Rs " + fmt(c.v * RATE) + "</b></dd>" : "";
+      (c.due ? "<dt>" + t("b_zakat") + "</dt><dd><b>Rs " + fmt(c.v * RATE) + "</b></dd>" : "") : "";
 
+    document.querySelectorAll("[data-z]").forEach(function (td) { var p = td.dataset.z.split(","); td.textContent = fmt(+p[0] * rate24 * +p[1] / 24 * RATE); });
+    if ($("tblRate")) $("tblRate").textContent = "24 کیرٹ Rs " + fmt(rate24) + " فی تولہ";
     $("rateKLabel").textContent = S.karat + " " + t("karat") + " · " + t("one_tola");
     $("rateK").textContent = "Rs " + fmt(c.r);
     var src = $("rateSrc");
@@ -180,7 +183,10 @@
     setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 250);
     if (speak) sayResult();
   }
-  $("calcBtn").addEventListener("click", function () { showResult(true); });
+  $("calcBtn").addEventListener("click", function () {
+    if (calc().w <= 0) { play(["zero"]); var el = S.unit === "gram" ? $("gram") : $("tola"); el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("nudge"); setTimeout(function () { el.classList.remove("nudge"); }, 1200); return; }
+    showResult(true);
+  });
   /* Enter / Done on the keyboard: close it and show the zakat amount */
   ["tola", "masha", "ratti", "gram", "myRate"].forEach(function (f) {
     $(f).addEventListener("keydown", function (e) {
