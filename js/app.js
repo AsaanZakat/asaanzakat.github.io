@@ -207,6 +207,7 @@
     $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
     $("shareUrl").textContent = url; $("shareSheet").hidden = false;
   }
+  $("siteShare").addEventListener("click", function () { location.href = waLink(t("wa") + " " + siteUrl()); });
   $("shCopy").addEventListener("click", function () {
     var url = siteUrl(), done = function () { $("shCopy").lastChild.textContent = t("copied"); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
