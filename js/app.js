@@ -9,12 +9,12 @@
   var T = {
     ur: {
       title: "آسان زکوٰۃ", subtitle: "سونے کی زکوٰۃ کا کیلکولیٹر", listen: "سنیں کہ کیسے استعمال کریں",
-      q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", karat_coin: "کیرٹ\n(قیراط)", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
+      q_karat: "سونا کتنے کیرٹ کا ہے؟", karat: "کیرٹ", karat_coin: "کیرٹ (قیراط)", k24d: "بسکٹ / خالص", k22d: "عام زیور", k21d: "زیور", k18d: "ہلکا زیور",
       karat_hint: "معلوم نہیں؟ 22 چنیں — زیادہ تر زیور 22 کا ہوتا ہے",
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "سونا ساڑھے 7 تولے سے کم ہے",
-      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "کاپی کریں", share_zakat: "زکوٰۃ شیئر کریں", more_apps: "انسٹاگرام / مزید", other_apps: "فیس بک، انسٹاگرام اور دوسری ایپس", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
+      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", calc_title: "سونے کی زکوٰۃ", listen_short: "کیسے استعمال کریں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "کاپی کریں", share_zakat: "زکوٰۃ شیئر کریں", more_apps: "انسٹاگرام / مزید", other_apps: "فیس بک، انسٹاگرام اور دوسری ایپس", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
       help_android: "اوپر کونے میں <b>⋮</b> (تین نقطے) دبائیں، پھر <b>ہوم اسکرین میں شامل کریں</b> (Add to Home screen) دبائیں۔ ویب سائٹ کا نشان آپ کے فون پر آ جائے گا۔",
       help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
       help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
@@ -34,7 +34,7 @@
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "Gold is less than 7.5 tola",
-      say_result: "Hear zakat (Urdu)", calc: "Show zakat", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy", share_zakat: "Share zakat", more_apps: "Instagram / more", other_apps: "Facebook, Instagram & other apps", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
+      say_result: "Hear zakat (Urdu)", calc: "Show zakat", calc_title: "Zakat on gold", listen_short: "How to use (Urdu)", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy", share_zakat: "Share zakat", more_apps: "Instagram / more", other_apps: "Facebook, Instagram & other apps", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
       help_android: "Tap <b>⋮</b> (three dots) at the top corner, then <b>Add to Home screen</b>. The site icon will appear on your phone.",
       help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
       help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
@@ -116,18 +116,17 @@
     $("imgShare").hidden = c.w <= 0; $("zkMore").hidden = c.w <= 0; $("bdWrap").hidden = c.w <= 0;
     if (S.myRate) $("rateMore").open = true; $("sayBtn").hidden = false;
     if (c.w <= 0) {
-      $("resIcon").textContent = "✋"; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "Rs 0"; $("resWords").textContent = "";
+      $("resIcon").textContent = ""; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "Rs 0"; $("resWords").textContent = "";
     } else if (c.due) {
-      res.classList.add("due"); $("resIcon").textContent = "✅"; $("resLabel").textContent = t("res_due");
+      res.classList.add("due"); $("resIcon").textContent = "✓"; $("resLabel").textContent = t("res_due");
       $("resAmount").textContent = "Rs " + fmt(c.z); $("resWords").textContent = urduWords(c.z) + " روپے";
     } else {
-      res.classList.add("notdue"); $("resIcon").textContent = "❌"; $("resLabel").textContent = t("res_notdue");
+      res.classList.add("notdue"); $("resIcon").textContent = "✕"; $("resLabel").textContent = t("res_notdue");
       $("resAmount").textContent = t("not_due_short"); $("resWords").textContent = "";
     }
     var wtxt = (Math.round(c.w * 1000) / 1000) + " " + t("tolas") + (S.unit === "gram" ? " (" + S.gram + " g)" : "");
     $("breakdown").innerHTML = c.w > 0 ?
       "<dt>" + t("b_weight") + "</dt><dd>" + wtxt + "</dd>" +
-      "<dt>" + t("b_rate") + " (" + S.karat + "K)</dt><dd>Rs " + fmt(c.r) + "</dd>" +
       "<dt>" + t("b_value") + "</dt><dd>Rs " + fmt(c.v) + "</dd>" +
       (c.due ? "<dt>" + t("b_zakat") + "</dt><dd><b>Rs " + fmt(c.v * RATE) + "</b></dd>" : "") : "";
 
@@ -135,6 +134,7 @@
     if ($("tblRate")) $("tblRate").textContent = "24 کیرٹ Rs " + fmt(rate24) + " فی تولہ";
     $("rateKLabel").textContent = S.karat + " " + t("karat") + " · " + t("one_tola");
     $("rateK").textContent = "Rs " + fmt(c.r);
+    document.querySelector(".live-dot").classList.toggle("off", rateSrc !== "live" || !!S.myRate);
     var src = $("rateSrc");
     if (S.myRate) { src.textContent = t("src_custom"); src.classList.add("custom"); }
     else { src.textContent = (rateSrc === "live" ? t("src_live") : t("src_fb")) + rateTime + t("src_note"); src.classList.remove("custom"); }

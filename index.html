@@ -72,123 +72,114 @@
     <h1 class="sr-only">زکوٰۃ کیلکولیٹر پاکستان — Zakat Calculator Pakistan for Gold (Tola &amp; Karat)</h1>
 
     <div class="app-grid">
-    <div class="col-in">
-    <button class="listen-all" id="introBtn" type="button">
-      <span class="spk" aria-hidden="true">🔊</span><span data-i="listen">سنیں کہ کیسے استعمال کریں</span>
-    </button>
+    <!-- INPUT CARD -->
+    <section class="card calc-card" aria-labelledby="h-calc">
+      <div class="cc-head">
+        <h2 id="h-calc" data-i="calc_title">سونے کی زکوٰۃ</h2>
+        <button class="tonal-btn" id="introBtn" type="button"><span aria-hidden="true">🔊</span> <span data-i="listen_short">کیسے استعمال کریں</span></button>
+      </div>
 
-    <!-- STEP 1: KARAT -->
-    <section class="card" aria-labelledby="h-karat">
-      <div class="step-head">
-        <span class="step-no">1</span>
-        <h2 id="h-karat" data-i="q_karat">سونا کتنے کیرٹ کا ہے؟</h2>
-        <button class="spk-btn" type="button" data-say="step_karat" aria-label="Listen">🔊</button>
+      <div class="field">
+        <div class="field-label">
+          <span id="h-karat" data-i="q_karat">سونا کتنے کیرٹ کا ہے؟</span>
+          <button class="icon-btn" type="button" data-say="step_karat" aria-label="Listen">🔊</button>
+        </div>
+        <div class="karats" role="radiogroup" aria-labelledby="h-karat">
+          <button type="button" class="karat k24" data-k="24" role="radio"><span class="coin">24</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k24d">بسکٹ / خالص</small></button>
+          <button type="button" class="karat k22" data-k="22" role="radio"><span class="coin">22</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k22d">عام زیور</small></button>
+          <button type="button" class="karat k21" data-k="21" role="radio"><span class="coin">21</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k21d">زیور</small></button>
+          <button type="button" class="karat k18" data-k="18" role="radio"><span class="coin">18</span><span class="kl" data-i="karat_coin">کیرٹ (قیراط)</span><small data-i="k18d">ہلکا زیور</small></button>
+        </div>
+        <p class="hint" data-i="karat_hint">معلوم نہیں؟ 22 چنیں — زیادہ تر زیور 22 کا ہوتا ہے</p>
       </div>
-      <div class="karats" role="radiogroup" aria-label="Karat">
-        <button type="button" class="karat k24" data-k="24" role="radio"><span class="coin">24</span><span class="kl" data-i="karat_coin">کیرٹ<br>(قیراط)</span><small data-i="k24d">بسکٹ / خالص</small></button>
-        <button type="button" class="karat k22" data-k="22" role="radio"><span class="coin">22</span><span class="kl" data-i="karat_coin">کیرٹ<br>(قیراط)</span><small data-i="k22d">عام زیور</small></button>
-        <button type="button" class="karat k21" data-k="21" role="radio"><span class="coin">21</span><span class="kl" data-i="karat_coin">کیرٹ<br>(قیراط)</span><small data-i="k21d">زیور</small></button>
-        <button type="button" class="karat k18" data-k="18" role="radio"><span class="coin">18</span><span class="kl" data-i="karat_coin">کیرٹ<br>(قیراط)</span><small data-i="k18d">ہلکا زیور</small></button>
+
+      <div class="field">
+        <div class="field-label">
+          <span id="h-weight" data-i="q_weight">کتنا سونا ہے؟</span>
+          <div class="unit-switch" role="tablist" aria-label="Unit">
+            <button type="button" class="on" data-unit="tola" data-i="u_tola">تولہ</button>
+            <button type="button" data-unit="gram" data-i="u_gram">گرام</button>
+          </div>
+          <button class="icon-btn" type="button" data-say="step_weight" aria-label="Listen">🔊</button>
+        </div>
+
+        <div id="tolaBox">
+          <div class="stepper big">
+            <button type="button" class="pm minus" data-f="tola" data-d="-1" aria-label="minus">−</button>
+            <label><input id="tola" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="9999" value="0" aria-label="Tola"><span data-i="tola">تولہ</span></label>
+            <button type="button" class="pm plus" data-f="tola" data-d="1" aria-label="plus">+</button>
+          </div>
+          <details class="more">
+            <summary data-i="more_weight">ماشہ اور رتی بھی ہے؟ یہاں دبائیں</summary>
+            <div class="stepper">
+              <button type="button" class="pm minus" data-f="masha" data-d="-1" aria-label="minus">−</button>
+              <label><input id="masha" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="11" value="0" aria-label="Masha"><span data-i="masha">ماشہ</span></label>
+              <button type="button" class="pm plus" data-f="masha" data-d="1" aria-label="plus">+</button>
+            </div>
+            <div class="stepper">
+              <button type="button" class="pm minus" data-f="ratti" data-d="-1" aria-label="minus">−</button>
+              <label><input id="ratti" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Ratti"><span data-i="ratti">رتی</span></label>
+              <button type="button" class="pm plus" data-f="ratti" data-d="1" aria-label="plus">+</button>
+            </div>
+            <p class="hint" data-i="masha_hint">12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ</p>
+          </details>
+        </div>
+
+        <div id="gramBox" hidden>
+          <div class="stepper big">
+            <button type="button" class="pm minus" data-f="gram" data-d="-1" aria-label="minus">−</button>
+            <label><input id="gram" enterkeyhint="done" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Grams"><span data-i="gram">گرام</span></label>
+            <button type="button" class="pm plus" data-f="gram" data-d="1" aria-label="plus">+</button>
+          </div>
+          <p class="hint" data-i="gram_hint">1 تولہ = 11.664 گرام</p>
+        </div>
       </div>
-      <p class="hint" data-i="karat_hint">معلوم نہیں؟ 22 چنیں — زیادہ تر زیور 22 کا ہوتا ہے</p>
+
+      <button type="button" id="calcBtn" class="calc-btn" data-i="calc">زکوٰۃ دیکھیں</button>
     </section>
 
-    <!-- STEP 2: WEIGHT -->
-    <section class="card" aria-labelledby="h-weight">
-      <div class="step-head">
-        <span class="step-no">2</span>
-        <h2 id="h-weight" data-i="q_weight">کتنا سونا ہے؟</h2>
-        <button class="spk-btn" type="button" data-say="step_weight" aria-label="Listen">🔊</button>
-      </div>
+    <!-- RESULT CARD (Wise-style: big answer, then every number that makes it) -->
+    <section class="card result" id="result" aria-live="polite">
+      <div class="res-top"><span class="res-icon" id="resIcon" aria-hidden="true"></span><span class="res-label" id="resLabel" data-i="res_zero">پہلے سونا لکھیں</span></div>
+      <div class="res-amount" id="resAmount">Rs 0</div>
+      <div class="res-words" id="resWords"></div>
 
-      <div class="unit-switch" role="tablist">
-        <button type="button" class="on" data-unit="tola" data-i="u_tola">تولہ</button>
-        <button type="button" data-unit="gram" data-i="u_gram">گرام</button>
-      </div>
-
-      <div id="tolaBox">
-        <div class="stepper big">
-          <button type="button" class="pm minus" data-f="tola" data-d="-1" aria-label="minus">−</button>
-          <label><input id="tola" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="9999" value="0" aria-label="Tola"><span data-i="tola">تولہ</span></label>
-          <button type="button" class="pm plus" data-f="tola" data-d="1" aria-label="plus">+</button>
+      <div class="receipt">
+        <div class="rate-line">
+          <span><span class="live-dot" aria-hidden="true"></span><span id="rateKLabel">22 کیرٹ · 1 تولہ</span></span>
+          <b id="rateK">—</b>
         </div>
-        <details class="more">
-          <summary data-i="more_weight">ماشہ اور رتی بھی ہے؟ یہاں دبائیں</summary>
-          <div class="stepper">
-            <button type="button" class="pm minus" data-f="masha" data-d="-1" aria-label="minus">−</button>
-            <label><input id="masha" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="11" value="0" aria-label="Masha"><span data-i="masha">ماشہ</span></label>
-            <button type="button" class="pm plus" data-f="masha" data-d="1" aria-label="plus">+</button>
+        <div class="rate-src" id="rateSrc"></div>
+        <div id="bdWrap"><dl class="breakdown" id="breakdown"></dl></div>
+        <details class="rate-more" id="rateMore">
+          <summary data-i="change_rate">اپنے سنار کا ریٹ لکھیں</summary>
+          <div class="rate-edit">
+            <label for="myRate" data-i="my_rate">اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):</label>
+            <div class="rate-row">
+              <input id="myRate" enterkeyhint="done" type="number" inputmode="numeric" placeholder="مثلاً 365000">
+              <button type="button" id="resetRate" class="small-btn" data-i="reset">خودکار ریٹ</button>
+            </div>
           </div>
-          <div class="stepper">
-            <button type="button" class="pm minus" data-f="ratti" data-d="-1" aria-label="minus">−</button>
-            <label><input id="ratti" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Ratti"><span data-i="ratti">رتی</span></label>
-            <button type="button" class="pm plus" data-f="ratti" data-d="1" aria-label="plus">+</button>
-          </div>
-          <p class="hint" data-i="masha_hint">12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ</p>
+          <a class="rate-how" href="#rate-source" data-i="rate_how">ریٹ کہاں سے آتا ہے؟</a>
         </details>
       </div>
 
-      <div id="gramBox" hidden>
-        <div class="stepper big">
-          <button type="button" class="pm minus" data-f="gram" data-d="-1" aria-label="minus">−</button>
-          <label><input id="gram" enterkeyhint="done" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Grams"><span data-i="gram">گرام</span></label>
-          <button type="button" class="pm plus" data-f="gram" data-d="1" aria-label="plus">+</button>
-        </div>
-        <p class="hint" data-i="gram_hint">1 تولہ = 11.664 گرام</p>
+      <div class="actions">
+        <a id="imgShare" class="btn-wa" href="#" rel="noopener"><span aria-hidden="true">💬</span> <span data-i="share">واٹس ایپ پر بھیجیں</span></a>
+        <button class="tonal-btn wide" id="sayBtn" type="button"><span aria-hidden="true">🔊</span> <span data-i="say_result">زکوٰۃ سنیں</span></button>
+        <button type="button" id="zkMore" class="text-btn"><span data-i="other_apps">فیس بک، انسٹاگرام اور دوسری ایپس</span></button>
       </div>
     </section>
-
-    <button type="button" id="calcBtn" class="calc-btn"><span aria-hidden="true">✔</span> <span data-i="calc">زکوٰۃ دیکھیں</span></button>
-
     </div>
-    <div class="col-out">
-    <!-- RESULT -->
-    <section class="card result" id="result" aria-live="polite">
-      <div class="res-icon" id="resIcon" aria-hidden="true">✋</div>
-      <div class="res-label" id="resLabel" data-i="res_zero">پہلے سونا لکھیں</div>
-      <div class="res-amount" id="resAmount">Rs 0</div>
-      <div class="res-words" id="resWords"></div>
-      <button class="say-result" id="sayBtn" type="button"><span aria-hidden="true">🔊</span> <span data-i="say_result">زکوٰۃ سنیں</span></button>
-      <div class="share-row">
-      <a id="imgShare" class="wa" href="#" rel="noopener"><span aria-hidden="true">💬</span> <span data-i="share">واٹس ایپ پر بھیجیں</span></a>
-      <button type="button" id="zkMore" class="more-share"><span aria-hidden="true">↗</span> <span data-i="other_apps">فیس بک، انسٹاگرام اور دوسری ایپس</span></button>
-      </div>
-      <details class="bd" id="bdWrap"><summary data-i="details">حساب کی تفصیل</summary><dl class="breakdown" id="breakdown"></dl></details>
-    </section>
-
-    <!-- RATE -->
-    <section class="card rate" aria-labelledby="h-rate">
-      <div class="step-head">
-        <span class="step-no">₨</span>
-        <h2 id="h-rate" data-i="rate_title">آج کا سونے کا ریٹ</h2>
-        <button class="spk-btn" type="button" data-say="step_rate" aria-label="Listen">🔊</button>
-      </div>
-      <div class="rate-line"><span id="rateKLabel">22 کیرٹ · 1 تولہ</span><b id="rateK">—</b></div>
-      <div class="rate-src" id="rateSrc"></div>
-      <details class="rate-more" id="rateMore">
-      <summary data-i="change_rate">اپنے سنار کا ریٹ لکھیں</summary>
-      <div class="rate-edit">
-        <label for="myRate" data-i="my_rate">اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):</label>
-        <div class="rate-row">
-          <input id="myRate" enterkeyhint="done" type="number" inputmode="numeric" placeholder="مثلاً 365000">
-          <button type="button" id="resetRate" class="small-btn" data-i="reset">خودکار ریٹ</button>
-        </div>
-      </div>
-      <a class="rate-how" href="#rate-source" data-i="rate_how">ریٹ کہاں سے آتا ہے؟</a>
-      </details>
-    </section>
 
     <section class="keep" aria-label="Share and save">
       <div class="keep-btns">
-        <button type="button" id="siteShare" class="keep-btn share"><span class="ic" aria-hidden="true">📤</span><span data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</span></button>
-        <button type="button" id="siteSave" class="keep-btn save"><span class="ic" aria-hidden="true">⭐</span><span data-i="site_save">ویب سائٹ اپنے فون میں محفوظ کریں</span></button>
+        <button type="button" id="siteShare" class="keep-btn"><span class="ic" aria-hidden="true">📤</span><span data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</span></button>
+        <button type="button" id="siteSave" class="keep-btn"><span class="ic" aria-hidden="true">⭐</span><span data-i="site_save">ویب سائٹ اپنے فون میں محفوظ کریں</span></button>
       </div>
       <div class="save-help" id="saveHelp" hidden></div>
     </section>
 
-
-    </div>
-    </div>
     <div class="ad-inline" aria-label="Advertisement"><div class="ad-label">اشتہار · Ad</div><div class="ad-box" data-ad="inline"></div></div>
 
     <!-- CONTENT FOR SEO + HELP -->
