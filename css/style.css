@@ -218,3 +218,4 @@ html[lang=en] .only-ur, html[lang=ur] .only-en{display:none}
 .info details > summary h2{margin:0;font-size:19px}
 .info details[open] > summary{margin-bottom:8px}
 .faq h2{font-size:19px}
+.credit{margin-top:10px;font-size:13px}
