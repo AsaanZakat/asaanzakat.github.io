@@ -330,3 +330,4 @@ footer nav a{display:inline-block;padding:10px 6px}
 .qa .roman,.page p.roman{display:block;color:var(--muted);font-size:13px;font-weight:400;text-align:right;margin-top:2px}
 .page p.roman{margin-top:-8px}
 .page .crumbs a{padding:12px 2px}
+.art-list br{display:none}
