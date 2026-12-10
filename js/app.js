@@ -130,7 +130,9 @@
     if (document.activeElement !== $("myRate")) $("myRate").value = S.myRate || "";
 
     var url = location.href.split("#")[0];
-    $("waShare").href = "https://wa.me/?text=" + encodeURIComponent(t("wa") + " " + url);
+    var msg = encodeURIComponent(t("wa") + " " + url);
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    $("waShare").href = (mobile ? "whatsapp://send?text=" : "https://web.whatsapp.com/send?text=") + msg;
     save();
   }
 
