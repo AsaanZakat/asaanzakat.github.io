@@ -15,7 +15,7 @@
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "زکوٰۃ فرض نہیں — 7.5 تولے سے کم",
       say_result: "زکوٰۃ سنیں", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
-      reset: "خودکار ریٹ", share: "واٹس ایپ پر بھیجیں",
+      reset: "خودکار ریٹ", share: "زکوٰۃ کی تصویر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
@@ -31,7 +31,7 @@
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "No zakat — less than 7.5 tola",
       say_result: "Hear zakat (Urdu)", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
-      reset: "Auto rate", share: "Share on WhatsApp",
+      reset: "Auto rate", share: "Share zakat as picture",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
@@ -129,10 +129,6 @@
     $("myRate").placeholder = t("ex") + fmt(rate24 * S.karat / 24);
     if (document.activeElement !== $("myRate")) $("myRate").value = S.myRate || "";
 
-    var url = location.href.split("#")[0];
-    var msg = encodeURIComponent(t("wa") + " " + url);
-    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    $("waShare").href = (mobile ? "whatsapp://send?text=" : "https://web.whatsapp.com/send?text=") + msg;
     save();
   }
 
@@ -190,6 +186,55 @@
     if (c.w <= 0) play(["zero"]);
     else if (!c.due) play(["not_due"]);
     else play(["res_pre"].concat(numClips(c.z), ["res_post"]));
+  });
+
+  /* ---------- share as picture ---------- */
+  function makeImage() {
+    var c = calc(), W = 1080, H = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var g = cv.getContext("2d"), F = '"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif', N = "Arial,Helvetica,sans-serif";
+    var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0b5d36"); bg.addColorStop(1, "#127a48");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#fff"; roundRect(g, 60, 200, W - 120, 640, 40); g.fill();
+    g.textAlign = "center"; g.direction = "rtl";
+    g.fillStyle = "#fff"; g.font = "bold 84px " + F; g.fillText("آسان زکوٰۃ", W / 2, 130);
+    g.fillStyle = "#f3d27a"; g.font = "38px " + F; g.fillText("سونے کی زکوٰۃ کا حساب", W / 2, 180);
+    // coin
+    var cg = g.createRadialGradient(W / 2 - 25, 285, 10, W / 2, 310, 80); cg.addColorStop(0, "#fff4c2"); cg.addColorStop(.6, "#e7b52a"); cg.addColorStop(1, "#b9861a");
+    g.fillStyle = cg; g.beginPath(); g.arc(W / 2, 310, 75, 0, 7); g.fill();
+    g.fillStyle = "#4a3300"; g.font = "bold 64px " + N; g.direction = "ltr"; g.fillText(String(S.karat), W / 2, 332);
+    g.direction = "rtl"; g.fillStyle = "#1d2a22"; g.font = "bold 46px " + F;
+    var wt = Math.round(c.w * 1000) / 1000;
+    g.fillText(S.karat + " کیرٹ  ·  " + wt + " تولے", W / 2, 450);
+    if (c.due) {
+      g.fillStyle = "#5d6b62"; g.font = "42px " + F; g.fillText("زکوٰۃ", W / 2, 530);
+      g.fillStyle = "#0b5d36"; g.font = "bold 120px " + N; g.direction = "ltr"; g.fillText("Rs " + fmt(c.z), W / 2, 660);
+      g.direction = "rtl"; g.fillStyle = "#1d2a22"; g.font = "bold 40px " + F; fitText(g, urduWords(c.z) + " روپے", W / 2, 735, W - 180);
+    } else {
+      g.fillStyle = "#7b857f"; g.font = "bold 56px " + F; g.fillText("زکوٰۃ فرض نہیں", W / 2, 600);
+      g.font = "36px " + F; g.fillText("سونا ساڑھے سات تولے سے کم ہے", W / 2, 670);
+    }
+    g.fillStyle = "#5d6b62"; g.font = "30px " + F;
+    g.fillText("ریٹ فی تولہ: Rs " + fmt(c.r) + "   ·   قیمت: Rs " + fmt(c.v), W / 2, 805);
+    g.fillStyle = "#fff"; g.font = "bold 44px " + N; g.direction = "ltr"; g.fillText("asaanzakat.github.io", W / 2, 935);
+    g.direction = "rtl"; g.fillStyle = "#f3d27a"; g.font = "32px " + F; g.fillText("اپنی زکوٰۃ بھی مفت نکالیں · اردو آواز کے ساتھ", W / 2, 995);
+    return cv;
+  }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function fitText(g, txt, x, y, max) { var size = 40; while (g.measureText(txt).width > max && size > 22) { size -= 2; g.font = "bold " + size + 'px "Noto Naskh Arabic",Tahoma,sans-serif'; } g.fillText(txt, x, y); }
+  $("imgShare").addEventListener("click", function () {
+    if (calc().w <= 0) { play(["zero"]); $("tola").focus(); return; }
+    var url = location.origin + location.pathname;
+    makeImage().toBlob(function (blob) {
+      var file = new File([blob], "zakat.png", { type: "image/png" });
+      var text = t("wa") + " " + url;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: text }).catch(function () {});
+      } else {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zakat.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      }
+    }, "image/png");
   });
 
   /* ---------- live rate ---------- */
