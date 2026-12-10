@@ -1,5 +1,5 @@
 /* Offline support: pages are fetched fresh when online, cached copy used when offline. */
-var CACHE = "zakat-v22";
+var CACHE = "zakat-v23";
 var CORE = ["./", "index.html", "css/style.css", "js/config.js", "js/app.js", "js/ads.js", "img/favicon.svg",
   "audio/intro.mp3", "audio/res_pre.mp3", "audio/res_post.mp3"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); })); self.skipWaiting(); });
