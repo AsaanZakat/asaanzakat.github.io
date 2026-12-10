@@ -227,3 +227,14 @@ html[lang=en] .only-ur, html[lang=ur] .only-en{display:none}
 .ms-c{background:linear-gradient(135deg,#0695ff,#a334fa 60%,#ff6968);font-size:28px}
 .mo-c{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);font-size:34px}
 .share-url{white-space:pre-line;direction:rtl;font-family:inherit}
+
+/* header: content lines up with the page, not stretched to screen edges */
+.top{display:block;padding:10px 16px}
+.top-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (min-width:760px){
+  .top{padding:14px 16px}
+  .brand img{width:52px;height:52px}
+  .brand b{font-size:30px}
+  .brand small{font-size:16px}
+  .lang{font-size:17px;padding:8px 20px}
+}
