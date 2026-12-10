@@ -175,6 +175,14 @@
     $(f).addEventListener("input", function () { var v = parseFloat(this.value); S[f] = isNaN(v) ? 0 : Math.max(0, Math.min(LIM[f], v)); render(); });
     $(f).addEventListener("focus", function () { this.select(); });
   });
+  /* Enter / Done on the keyboard: close it and show the zakat amount */
+  ["tola", "masha", "ratti", "gram", "myRate"].forEach(function (f) {
+    $(f).addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      e.preventDefault(); this.blur();
+      setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 250);
+    });
+  });
   $("myRate").addEventListener("input", function () { var v = parseFloat(this.value); S.myRate = v > 1000 ? v : null; render(); });
   $("resetRate").addEventListener("click", function () { S.myRate = null; $("myRate").value = ""; render(); });
   $("langBtn").addEventListener("click", function () { S.lang = S.lang === "ur" ? "en" : "ur"; applyLang(); });

@@ -99,19 +99,19 @@
       <div id="tolaBox">
         <div class="stepper big">
           <button type="button" class="pm minus" data-f="tola" data-d="-1" aria-label="minus">−</button>
-          <label><input id="tola" type="number" inputmode="numeric" min="0" max="9999" value="0" aria-label="Tola"><span data-i="tola">تولہ</span></label>
+          <label><input id="tola" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="9999" value="0" aria-label="Tola"><span data-i="tola">تولہ</span></label>
           <button type="button" class="pm plus" data-f="tola" data-d="1" aria-label="plus">+</button>
         </div>
         <details class="more">
           <summary data-i="more_weight">ماشہ اور رتی بھی ہے؟ یہاں دبائیں</summary>
           <div class="stepper">
             <button type="button" class="pm minus" data-f="masha" data-d="-1" aria-label="minus">−</button>
-            <label><input id="masha" type="number" inputmode="numeric" min="0" max="11" value="0" aria-label="Masha"><span data-i="masha">ماشہ</span></label>
+            <label><input id="masha" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="11" value="0" aria-label="Masha"><span data-i="masha">ماشہ</span></label>
             <button type="button" class="pm plus" data-f="masha" data-d="1" aria-label="plus">+</button>
           </div>
           <div class="stepper">
             <button type="button" class="pm minus" data-f="ratti" data-d="-1" aria-label="minus">−</button>
-            <label><input id="ratti" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Ratti"><span data-i="ratti">رتی</span></label>
+            <label><input id="ratti" enterkeyhint="done" type="number" inputmode="numeric" min="0" max="7" value="0" aria-label="Ratti"><span data-i="ratti">رتی</span></label>
             <button type="button" class="pm plus" data-f="ratti" data-d="1" aria-label="plus">+</button>
           </div>
           <p class="hint" data-i="masha_hint">12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ</p>
@@ -121,7 +121,7 @@
       <div id="gramBox" hidden>
         <div class="stepper big">
           <button type="button" class="pm minus" data-f="gram" data-d="-1" aria-label="minus">−</button>
-          <label><input id="gram" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Grams"><span data-i="gram">گرام</span></label>
+          <label><input id="gram" enterkeyhint="done" type="number" inputmode="decimal" min="0" step="0.01" value="0" aria-label="Grams"><span data-i="gram">گرام</span></label>
           <button type="button" class="pm plus" data-f="gram" data-d="1" aria-label="plus">+</button>
         </div>
         <p class="hint" data-i="gram_hint">1 تولہ = 11.664 گرام</p>
@@ -150,7 +150,7 @@
       <div class="rate-edit">
         <label for="myRate" data-i="my_rate">اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):</label>
         <div class="rate-row">
-          <input id="myRate" type="number" inputmode="numeric" placeholder="مثلاً 365000">
+          <input id="myRate" enterkeyhint="done" type="number" inputmode="numeric" placeholder="مثلاً 365000">
           <button type="button" id="resetRate" class="small-btn" data-i="reset">خودکار ریٹ</button>
         </div>
       </div>
