@@ -25,7 +25,7 @@
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
       src_custom: "✔ آپ کا اپنا ریٹ استعمال ہو رہا ہے", src_note: " · صحیح ریٹ سنار سے پوچھیں", rupees: "روپے",
       not_due_short: "زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
-      wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:", wa_res: "پورا حساب دیکھیں:", sent_note: "یہ حساب آپ کو بھیجا گیا ہے۔ اپنی زکوٰۃ کے لیے اوپر اپنا سونا لکھیں۔"
+      wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:", wa_res: "پورا حساب دیکھیں:", sent_note: "یہ حساب آپ کو بھیجا گیا ہے، بھیجنے والے کے ریٹ پر۔ اپنی زکوٰۃ کے لیے اوپر اپنا سونا لکھیں۔", src_sent: "بھیجنے والے کا ریٹ — "
     },
     en: {
       title: "Asaan Zakat", subtitle: "Gold zakat calculator", listen: "Listen: how to use (Urdu)",
@@ -45,7 +45,7 @@
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
       src_custom: "✔ Using your own rate", src_note: " · ask your jeweller for the exact rate", rupees: "rupees",
       not_due_short: "No zakat", ex: "e.g. ", lang: "اردو",
-      wa: "I calculated zakat on my gold with this easy calculator. Try it:", wa_res: "See the full calculation:", sent_note: "This calculation was sent to you. Enter your own gold above to see your zakat."
+      wa: "I calculated zakat on my gold with this easy calculator. Try it:", wa_res: "See the full calculation:", sent_note: "This calculation was sent to you, at the sender's rate. Enter your own gold above to see your zakat.", src_sent: "Sender's rate — "
     }
   };
 
@@ -53,14 +53,16 @@
   var S = { karat: 22, unit: "tola", tola: 0, masha: 0, ratti: 0, gram: 0, lang: "ur", myRate: null };
   try { Object.assign(S, JSON.parse(localStorage.getItem("zk_state") || "{}")); } catch (e) {}
   /* A shared link carries the sender's numbers (?k=22&t=17…): open with the same zakat showing */
-  var fromLink = false;
+  var fromLink = false, linkRate = null, linkDate = "", ownState = JSON.stringify(S);
   try {
     var q = new URLSearchParams(location.search), num = function (k) { var v = parseFloat(q.get(k)); return v > 0 && v < 1e6 ? v : 0; };
     if ([24, 22, 21, 18].indexOf(+q.get("k")) >= 0 && (num("t") || num("m") || num("r") || num("g"))) {
       S.karat = +q.get("k");
       if (num("g")) { S.unit = "gram"; S.gram = num("g"); } else { S.unit = "tola"; S.tola = num("t"); S.masha = num("m"); S.ratti = num("r"); }
-      S.myRate = num("rate") > 1000 ? num("rate") : null;
-      fromLink = true;
+      S.myRate = null;
+      linkRate = num("rate") > 1000 ? { k: num("rate") } : num("p") > 1000 ? { p24: num("p") } : null;
+      linkDate = /^\d{4}-\d{2}-\d{2}$/.test(q.get("d") || "") ? q.get("d") : "";
+      fromLink = !!linkRate;
       history.replaceState(null, "", location.pathname + location.hash);
     }
   } catch (e) {}
@@ -70,7 +72,7 @@
   }
   var rate24 = CFG.FALLBACK_RATE_24K || 398436, rateSrc = "fb", rateTime = niceDate(CFG.FALLBACK_DATE || "");
 
-  function save() { try { localStorage.setItem("zk_state", JSON.stringify(S)); } catch (e) {} }
+  function save() { if (fromLink) return; try { localStorage.setItem("zk_state", JSON.stringify(S)); } catch (e) {} }
   function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
   function t(k) { return (T[S.lang] && T[S.lang][k]) || T.ur[k] || ""; }
 
@@ -115,7 +117,10 @@
   function weightTola() {
     return S.unit === "gram" ? (+S.gram || 0) / TOLA_G : (+S.tola || 0) + (+S.masha || 0) / 12 + (+S.ratti || 0) / 96;
   }
-  function rateK() { return S.myRate ? +S.myRate : rate24 * S.karat / 24; }
+  function rateK() {
+    if (fromLink && linkRate) return linkRate.k || linkRate.p24 * S.karat / 24;   // the sender's rate, frozen
+    return S.myRate ? +S.myRate : rate24 * S.karat / 24;
+  }
   function calc() {
     var w = weightTola(), r = rateK(), v = w * r, z = v * RATE;
     return { w: w, r: r, v: v, z: Math.round(z), due: w >= NISAB_TOLA - 1e-9 };
@@ -152,9 +157,10 @@
     if ($("tblRate")) $("tblRate").textContent = "24 کیرٹ Rs " + fmt(rate24) + " فی تولہ";
     $("rateKLabel").textContent = S.karat + " " + t("karat") + " · " + t("one_tola");
     $("rateK").textContent = "Rs " + fmt(c.r);
-    document.querySelector(".live-dot").classList.toggle("off", rateSrc !== "live" || !!S.myRate);
+    document.querySelector(".live-dot").classList.toggle("off", fromLink || rateSrc !== "live" || !!S.myRate);
     var src = $("rateSrc");
-    if (S.myRate) { src.textContent = t("src_custom"); src.classList.add("custom"); }
+    if (fromLink) { src.textContent = t("src_sent") + (linkDate ? niceDate(linkDate) : ""); src.classList.add("custom"); }
+    else if (S.myRate) { src.textContent = t("src_custom"); src.classList.add("custom"); }
     else { src.textContent = (rateSrc === "live" ? t("src_live") : t("src_fb")) + rateTime + t("src_note"); src.classList.remove("custom"); }
     $("myRate").placeholder = t("ex") + fmt(rate24 * S.karat / 24);
     if (document.activeElement !== $("myRate")) $("myRate").value = S.myRate || "";
@@ -339,8 +345,11 @@
       g.direction = en ? "ltr" : "rtl"; g.fillStyle = "#5d6b62"; g.font = "bold 72px " + F; g.fillText(L("زکوٰۃ فرض نہیں", "Zakat is not due"), W / 2, ay + 150);
       g.font = "38px " + F; g.fillText(L("سونا ساڑھے سات تولے سے کم ہے", "Gold is less than 7.5 tola"), W / 2, ay + 230);
     }
-    g.direction = "ltr"; g.fillStyle = "#fff"; g.font = "bold 46px " + N; g.fillText("asaanzakat.github.io", W / 2, H - 120);
-    g.direction = en ? "ltr" : "rtl"; g.fillStyle = "#f3d27a"; g.font = "34px " + F; g.fillText(L("اپنی زکوٰۃ بھی مفت نکالیں · اردو آواز کے ساتھ", "Work out your zakat free · with Urdu voice"), W / 2, H - 62);
+    // promotion: the website address in a gold pill, so anyone who sees the picture can find the site
+    var py = H - 205, pw = 760, ph = 96;
+    g.fillStyle = "#f3d27a"; roundRect(g, (W - pw) / 2, py, pw, ph, 48); g.fill();
+    g.direction = "ltr"; g.fillStyle = "#0b3d24"; g.font = "bold 54px " + N; g.fillText("asaanzakat.github.io", W / 2, py + 66);
+    g.direction = en ? "ltr" : "rtl"; g.fillStyle = "#fff"; g.font = "bold 36px " + F; g.fillText(L("اپنی زکوٰۃ بھی مفت نکالیں · اردو آواز کے ساتھ", "Work out your zakat free · with Urdu voice"), W / 2, H - 62);
     return cv;
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -352,7 +361,9 @@
   }
   function resultUrl() {
     var p = "?k=" + S.karat + (S.unit === "gram" ? "&g=" + (+S.gram || 0) : "&t=" + (+S.tola || 0) + (+S.masha ? "&m=" + S.masha : "") + (+S.ratti ? "&r=" + S.ratti : ""));
-    return location.origin + location.pathname + p + (S.myRate ? "&rate=" + S.myRate : "");
+    var r = fromLink ? (linkRate.k ? "&rate=" + linkRate.k : "&p=" + linkRate.p24) : S.myRate ? "&rate=" + S.myRate : "&p=" + rate24;
+    var d = fromLink ? linkDate : (S.myRate || rateSrc === "live") ? new Date().toISOString().slice(0, 10) : (CFG.FALLBACK_DATE || "");
+    return location.origin + location.pathname + p + r + (d ? "&d=" + d : "");
   }
   function summaryText() {
     var c = calc(), url = resultUrl();
@@ -445,7 +456,12 @@
   if (fromLink) {
     $("sentNote").textContent = t("sent_note"); $("sentNote").hidden = false;
     setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 300);
-    ["tola", "masha", "ratti", "gram"].forEach(function (f) { $(f).addEventListener("input", function () { $("sentNote").hidden = true; }, { once: true }); });
+    var leave = function (e) {
+      if (!fromLink || (e.type === "click" && !e.target.closest(".karat,.unit-switch button,.stepper button,#resetRate"))) return;
+      var mine = JSON.parse(ownState); S.myRate = mine.myRate || null;
+      fromLink = false; linkRate = null; $("sentNote").hidden = true;
+    };
+    document.addEventListener("input", leave, true); document.addEventListener("click", leave, true);
   }
   loadRate();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
