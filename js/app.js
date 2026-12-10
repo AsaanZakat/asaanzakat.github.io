@@ -25,7 +25,7 @@
       tolas: "تولے", one_tola: "1 تولہ", src_live: "اندازاً ریٹ (عالمی قیمت سے) — ", src_fb: "آخری معلوم ریٹ — ",
       src_custom: "✔ آپ کا اپنا ریٹ استعمال ہو رہا ہے", src_note: " · صحیح ریٹ سنار سے پوچھیں", rupees: "روپے",
       not_due_short: "زکوٰۃ نہیں", ex: "مثلاً ", lang: "English",
-      wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:"
+      wa: "میں نے اپنے سونے کی زکوٰۃ اس آسان کیلکولیٹر سے نکالی۔ آپ بھی دیکھیں:", wa_res: "پورا حساب دیکھیں:", sent_note: "یہ حساب آپ کو بھیجا گیا ہے۔ اپنی زکوٰۃ کے لیے اوپر اپنا سونا لکھیں۔"
     },
     en: {
       title: "Asaan Zakat", subtitle: "Gold zakat calculator", listen: "Listen: how to use (Urdu)",
@@ -45,13 +45,25 @@
       tolas: "tola", one_tola: "1 tola", src_live: "Estimated (world gold price) — ", src_fb: "Last known rate — ",
       src_custom: "✔ Using your own rate", src_note: " · ask your jeweller for the exact rate", rupees: "rupees",
       not_due_short: "No zakat", ex: "e.g. ", lang: "اردو",
-      wa: "I calculated zakat on my gold with this easy calculator. Try it:"
+      wa: "I calculated zakat on my gold with this easy calculator. Try it:", wa_res: "See the full calculation:", sent_note: "This calculation was sent to you. Enter your own gold above to see your zakat."
     }
   };
 
   /* ---------- state ---------- */
   var S = { karat: 22, unit: "tola", tola: 0, masha: 0, ratti: 0, gram: 0, lang: "ur", myRate: null };
   try { Object.assign(S, JSON.parse(localStorage.getItem("zk_state") || "{}")); } catch (e) {}
+  /* A shared link carries the sender's numbers (?k=22&t=17…): open with the same zakat showing */
+  var fromLink = false;
+  try {
+    var q = new URLSearchParams(location.search), num = function (k) { var v = parseFloat(q.get(k)); return v > 0 && v < 1e6 ? v : 0; };
+    if ([24, 22, 21, 18].indexOf(+q.get("k")) >= 0 && (num("t") || num("m") || num("r") || num("g"))) {
+      S.karat = +q.get("k");
+      if (num("g")) { S.unit = "gram"; S.gram = num("g"); } else { S.unit = "tola"; S.tola = num("t"); S.masha = num("m"); S.ratti = num("r"); }
+      S.myRate = num("rate") > 1000 ? num("rate") : null;
+      fromLink = true;
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  } catch (e) {}
   function niceDate(iso) {
     var d = new Date(iso + "T12:00:00"); if (isNaN(d)) return iso;
     return d.toLocaleDateString(S.lang === "en" ? "en-GB" : "ur-PK", { day: "numeric", month: "long", year: "numeric" });
@@ -338,11 +350,15 @@
     while (n--) u8[n] = bin.charCodeAt(n);
     return new File([u8], name, { type: mime });
   }
+  function resultUrl() {
+    var p = "?k=" + S.karat + (S.unit === "gram" ? "&g=" + (+S.gram || 0) : "&t=" + (+S.tola || 0) + (+S.masha ? "&m=" + S.masha : "") + (+S.ratti ? "&r=" + S.ratti : ""));
+    return location.origin + location.pathname + p + (S.myRate ? "&rate=" + S.myRate : "");
+  }
   function summaryText() {
-    var c = calc(), url = location.origin + location.pathname;
+    var c = calc(), url = resultUrl();
     var line = c.due ? "زکوٰۃ: Rs " + fmt(c.z) : "زکوٰۃ نہیں (7.5 تولے سے کم)";
     if (S.lang === "en") line = c.due ? "Zakat: Rs " + fmt(c.z) : "No zakat (less than 7.5 tola)";
-    return S.karat + "K · " + (Math.round(c.w * 1000) / 1000) + (S.lang === "en" ? " tola" : " تولے") + " · " + line + "\n" + t("wa") + " " + url;
+    return S.karat + "K · " + (Math.round(c.w * 1000) / 1000) + (S.lang === "en" ? " tola" : " تولے") + " · " + line + "\n" + t("wa_res") + " " + url;
   }
   function waFallback(text) { location.href = "https://wa.me/?text=" + encodeURIComponent(text); }
   // Share = plain WhatsApp link. On phones it opens WhatsApp straight to the contact list.
@@ -426,6 +442,11 @@
   }
 
   applyLang();
+  if (fromLink) {
+    $("sentNote").textContent = t("sent_note"); $("sentNote").hidden = false;
+    setTimeout(function () { $("result").scrollIntoView({ behavior: "smooth", block: "center" }); }, 300);
+    ["tola", "masha", "ratti", "gram"].forEach(function (f) { $(f).addEventListener("input", function () { $("sentNote").hidden = true; }, { once: true }); });
+  }
   loadRate();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

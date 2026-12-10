@@ -300,3 +300,4 @@ footer nav a{display:inline-block;padding:10px 6px}
 @keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.res-hero.pop{animation:none}}
 .result.due .res-amount{white-space:nowrap;overflow:hidden;word-break:normal}
+.sent-note{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--tonal);color:var(--on-tonal);font-size:15px;line-height:1.7}
