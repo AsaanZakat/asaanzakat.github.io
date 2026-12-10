@@ -14,7 +14,11 @@
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "سونا ساڑھے 7 تولے سے کم ہے",
-      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", rate_how: "ریٹ کہاں سے آتا ہے؟", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
+      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", install: "انسٹال", copy: "لنک کاپی", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
+      help_android: "اوپر کونے میں <b>⋮</b> (تین نقطے) دبائیں، پھر <b>ہوم اسکرین میں شامل کریں</b> (Add to Home screen) دبائیں۔ ویب سائٹ کا نشان آپ کے فون پر آ جائے گا۔",
+      help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
+      help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
+      saved_ok: "✔ ویب سائٹ آپ کے فون میں محفوظ ہو گئی", rate_how: "ریٹ کہاں سے آتا ہے؟", rate_title: "آج کا سونے کا ریٹ", my_rate: "اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):",
       reset: "خودکار ریٹ", share: "زکوٰۃ کی تصویر بھیجیں",
       disclaimer: "یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔",
       b_weight: "کل وزن", b_rate: "ریٹ فی تولہ", b_value: "سونے کی قیمت", b_zakat: "زکوٰۃ (2.5%)",
@@ -30,7 +34,11 @@
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "Gold is less than 7.5 tola",
-      say_result: "Hear zakat (Urdu)", calc: "Show zakat", rate_how: "Where does the rate come from?", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
+      say_result: "Hear zakat (Urdu)", calc: "Show zakat", install: "Install", copy: "Copy link", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
+      help_android: "Tap <b>⋮</b> (three dots) at the top corner, then <b>Add to Home screen</b>. The site icon will appear on your phone.",
+      help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
+      help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
+      saved_ok: "✔ Website saved on your phone", rate_how: "Where does the rate come from?", rate_title: "Today's gold rate", my_rate: "Your jeweller's rate (1 tola, same karat):",
       reset: "Auto rate", share: "Share zakat as picture",
       disclaimer: "This calculator is an estimate. For religious rulings, consult a qualified scholar.",
       b_weight: "Total weight", b_rate: "Rate per tola", b_value: "Gold value", b_zakat: "Zakat (2.5%)",
@@ -186,9 +194,57 @@
   document.querySelector(".rate-how").addEventListener("click", function () {
     var d = document.querySelector(S.lang === "en" ? "#rate-source .only-en" : "#rate-source .only-ur"); if (d) d.open = true;
   });
+  /* ---------- share site / save site (Web Share API + PWA install, web.dev patterns) ---------- */
+  var installEvt = null, isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent), isAndroid = /Android/i.test(navigator.userAgent);
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  function siteUrl() { return location.origin + location.pathname; }
+  function showHelp(html) { var h = $("saveHelp"); h.innerHTML = html; h.hidden = false; h.scrollIntoView({ behavior: "smooth", block: "center" }); }
+
+  function openShareSheet() {
+    var url = siteUrl(), msg = encodeURIComponent(t("wa") + " " + url);
+    $("shWa").href = (isAndroid || isIOS ? "https://wa.me/?text=" : "https://web.whatsapp.com/send?text=") + msg;
+    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    $("shareUrl").textContent = url; $("shareSheet").hidden = false;
+  }
+  $("siteShare").addEventListener("click", function () {
+    if (navigator.share) { navigator.share({ title: t("title"), text: t("wa"), url: siteUrl() }).catch(function () {}); }
+    else openShareSheet();
+  });
+  $("shCopy").addEventListener("click", function () {
+    var url = siteUrl(), done = function () { $("shCopy").lastChild.textContent = t("copied"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
+  });
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { $("shareSheet").hidden = true; }); });
+  $("shareSheet").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+
+  function doInstall() {
+    if (installEvt) {
+      installEvt.prompt();
+      installEvt.userChoice.then(function (r) { installEvt = null; $("hdrInstall").hidden = true; hideBar(r.outcome !== "accepted"); });
+      return;
+    }
+    hideBar(false);
+    showHelp(isIOS ? t("help_ios") : isAndroid ? t("help_android") : t("help_pc"));
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvt = e; $("hdrInstall").hidden = false; });
+  window.addEventListener("appinstalled", function () { installEvt = null; $("hdrInstall").hidden = true; hideBar(false); showHelp(t("saved_ok")); });
+  $("hdrInstall").addEventListener("click", doInstall);
+  $("siteSave").addEventListener("click", doInstall);
+
+  // Install banner: only after the user has calculated zakat once, never on first load; snoozed 14 days if closed
+  function barSnoozed() { try { return Date.now() < +(localStorage.getItem("zk_bar_snooze") || 0); } catch (e) { return false; } }
+  function hideBar(snooze) { $("installBar").hidden = true; if (snooze) try { localStorage.setItem("zk_bar_snooze", Date.now() + 14 * 864e5); } catch (e) {} }
+  function maybeShowBar() {
+    if (standalone || barSnoozed() || !$("installBar").hidden) return;
+    if (installEvt || isIOS || isAndroid) setTimeout(function () { $("installBar").hidden = false; }, 4000);
+  }
+  $("ibYes").addEventListener("click", doInstall);
+  $("ibNo").addEventListener("click", function () { hideBar(true); });
+  if (standalone) $("siteSave").hidden = true;
+
   $("calcBtn").addEventListener("click", function () {
     if (calc().w <= 0) { play(["zero"]); var el = S.unit === "gram" ? $("gram") : $("tola"); el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("nudge"); setTimeout(function () { el.classList.remove("nudge"); }, 1200); return; }
-    showResult(true);
+    showResult(true); maybeShowBar();
   });
   /* Enter / Done on the keyboard: close it and show the zakat amount */
   ["tola", "masha", "ratti", "gram", "myRate"].forEach(function (f) {

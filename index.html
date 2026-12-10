@@ -54,7 +54,10 @@
     <img src="img/favicon.svg" alt="" width="40" height="40">
     <span><b data-i="title">آسان زکوٰۃ</b><small data-i="subtitle">سونے کی زکوٰۃ کا کیلکولیٹر</small></span>
   </a>
-  <button class="lang" id="langBtn" type="button" aria-label="Change language">English</button>
+  <div class="top-actions">
+    <button class="hdr-install" id="hdrInstall" type="button" hidden><span aria-hidden="true">⬇️</span> <span data-i="install">انسٹال</span></button>
+    <button class="lang" id="langBtn" type="button" aria-label="Change language">English</button>
+  </div>
 </header>
 
 <div class="layout">
@@ -162,6 +165,14 @@
       </div>
     </section>
 
+    <section class="card keep" aria-label="Share and save">
+      <div class="keep-btns">
+        <button type="button" id="siteShare" class="keep-btn share"><span class="ic" aria-hidden="true">📤</span><span data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</span></button>
+        <button type="button" id="siteSave" class="keep-btn save"><span class="ic" aria-hidden="true">⭐</span><span data-i="site_save">ویب سائٹ اپنے فون میں محفوظ کریں</span></button>
+      </div>
+      <div class="save-help" id="saveHelp" hidden></div>
+    </section>
+
 
     <div class="ad-inline" aria-label="Advertisement"><div class="ad-label">اشتہار · Ad</div><div class="ad-box" data-ad="inline"></div></div>
 
@@ -243,6 +254,25 @@
   <p data-i="disclaimer">یہ کیلکولیٹر صرف اندازے کے لیے ہے۔ مسئلے کے لیے کسی مستند عالم سے رجوع کریں۔</p>
   <nav><a href="#zakat-table">زکوٰۃ ٹیبل</a> · <a href="zakat-guide.html">زکوٰۃ گائیڈ</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></nav>
 </footer>
+
+<div class="sheet-bg" id="shareSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="sheet-head"><b id="shareTitle" data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</b><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="share-icons">
+      <a id="shWa" target="_blank" rel="noopener"><span class="si wa-c">💬</span><span>WhatsApp</span></a>
+      <a id="shFb" target="_blank" rel="noopener"><span class="si fb-c">f</span><span>Facebook</span></a>
+      <button type="button" id="shCopy"><span class="si cp-c">🔗</span><span data-i="copy">لنک کاپی</span></button>
+    </div>
+    <div class="share-url" id="shareUrl" dir="ltr"></div>
+  </div>
+</div>
+
+<div class="install-bar" id="installBar" hidden>
+  <img src="img/icon-192.png" alt="" width="48" height="48">
+  <div class="ib-text"><b data-i="ib_title">فون میں محفوظ کریں</b><small data-i="ib_sub">اگلی بار ایک بٹن سے کھلے گی</small></div>
+  <button type="button" class="ib-yes" id="ibYes" data-i="ib_yes">محفوظ کریں</button>
+  <button type="button" class="x" id="ibNo" aria-label="Close">✕</button>
+</div>
 
 <script src="js/ads.js" defer></script>
 <script src="js/app.js" defer></script>
