@@ -142,7 +142,7 @@
       <div class="share-row">
       <button id="imgShare" class="wa" type="button"><span aria-hidden="true">📷</span> <span data-i="share">زکوٰۃ کی تصویر بھیجیں</span></button>
       </div>
-      <dl class="breakdown" id="breakdown"></dl>
+      <details class="bd" id="bdWrap"><summary data-i="details">حساب کی تفصیل</summary><dl class="breakdown" id="breakdown"></dl></details>
     </section>
 
     <!-- RATE -->
@@ -154,7 +154,8 @@
       </div>
       <div class="rate-line"><span id="rateKLabel">22 کیرٹ · 1 تولہ</span><b id="rateK">—</b></div>
       <div class="rate-src" id="rateSrc"></div>
-      <a class="rate-how" href="#rate-source" data-i="rate_how">ریٹ کہاں سے آتا ہے؟</a>
+      <details class="rate-more" id="rateMore">
+      <summary data-i="change_rate">اپنے سنار کا ریٹ لکھیں</summary>
       <div class="rate-edit">
         <label for="myRate" data-i="my_rate">اپنے سنار کا ریٹ (1 تولہ، اسی کیرٹ کا):</label>
         <div class="rate-row">
@@ -162,9 +163,11 @@
           <button type="button" id="resetRate" class="small-btn" data-i="reset">خودکار ریٹ</button>
         </div>
       </div>
+      <a class="rate-how" href="#rate-source" data-i="rate_how">ریٹ کہاں سے آتا ہے؟</a>
+      </details>
     </section>
 
-    <section class="card keep" aria-label="Share and save">
+    <section class="keep" aria-label="Share and save">
       <div class="keep-btns">
         <button type="button" id="siteShare" class="keep-btn share"><span class="ic" aria-hidden="true">📤</span><span data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</span></button>
         <button type="button" id="siteSave" class="keep-btn save"><span class="ic" aria-hidden="true">⭐</span><span data-i="site_save">ویب سائٹ اپنے فون میں محفوظ کریں</span></button>
@@ -176,8 +179,8 @@
     <div class="ad-inline" aria-label="Advertisement"><div class="ad-label">اشتہار · Ad</div><div class="ad-box" data-ad="inline"></div></div>
 
     <!-- CONTENT FOR SEO + HELP -->
-    <article class="card text" lang="ur">
-      <h2>سونے کی زکوٰۃ کیسے نکالیں؟</h2>
+    <article class="card text info" lang="ur">
+      <details><summary><h2>سونے کی زکوٰۃ کیسے نکالیں؟</h2></summary>
       <ol>
         <li><b>نصاب:</b> اگر آپ کے پاس صرف سونا ہے تو <b>ساڑھے سات تولے (87.48 گرام)</b> یا زیادہ ہونے پر زکوٰۃ فرض ہے۔</li>
         <li><b>سال:</b> نصاب کے برابر سونے پر ایک اسلامی (قمری) سال گزر جائے۔</li>
@@ -187,24 +190,25 @@
       <p class="example"><b>مثال:</b> 17 تولے، 22 کیرٹ، ریٹ 365,233 روپے فی تولہ ← قیمت 62,08,961 روپے ← زکوٰۃ <b>1,55,224 روپے</b>۔</p>
       <p class="warn">⚠️ اگر سونے کے ساتھ نقد رقم، چاندی یا کاروباری مال بھی ہے تو سب ملا کر چاندی کا نصاب (52.5 تولے) دیکھا جاتا ہے۔ ایسی صورت میں کسی مستند عالم یا مفتی سے پوچھیں۔</p>
       <p><a href="zakat-guide.html">زکوٰۃ کی مکمل رہنمائی پڑھیں ←</a></p>
+      </details>
     </article>
 
     <article class="card text faq" lang="ur">
-      <h2>عام سوالات</h2>
-      <details><summary>سونے پر زکوٰۃ کب فرض ہوتی ہے؟</summary><p>جب سونا ساڑھے سات تولے (تقریباً 87.48 گرام) یا اس سے زیادہ ہو اور اس پر ایک اسلامی سال گزر جائے تو اس کی قیمت کا 2.5 فیصد زکوٰۃ فرض ہوتی ہے۔</p></details>
-      <details><summary>22 کیرٹ سونے کی زکوٰۃ کیسے نکالیں؟</summary><p>22 کیرٹ کا ایک تولے کا ریٹ معلوم کریں، اسے تولوں سے ضرب دیں، پھر کل رقم کا 2.5 فیصد زکوٰۃ ہے۔ اوپر والا کیلکولیٹر یہ خود کر دیتا ہے۔</p></details>
-      <details><summary>کون سا ریٹ لگائیں؟</summary><p>جس دن زکوٰۃ واجب ہو اس دن کا بازاری ریٹ۔ بہت سے علماء کے نزدیک وہ قیمت لگائیں جو سنار آپ کو بیچنے پر دے گا۔ اپنے سنار سے پوچھ کر اوپر "اپنے سنار کا ریٹ" میں لکھ دیں۔</p></details>
-      <details><summary>پہننے والے زیور پر بھی زکوٰۃ ہے؟</summary><p>حنفی فقہ (جو پاکستان میں عام ہے) کے مطابق پہننے والے زیور پر بھی زکوٰۃ ہے اگر وہ نصاب کو پہنچے۔</p></details>
-      <details><summary>ماشہ اور رتی کیا ہیں؟</summary><p>1 تولہ = 12 ماشے، 1 ماشہ = 8 رتی۔ 1 تولہ = 11.664 گرام۔</p></details>
-      <h2 lang="en" dir="ltr">Zakat Calculator Pakistan — FAQ</h2>
-      <details lang="en" dir="ltr"><summary>How is zakat on gold calculated?</summary><p>If you own 7.5 tola (87.48 g) of gold or more for one lunar year, pay 2.5% of its value. Value = tola × today's per-tola rate for your karat. Example: 17 tola of 22K at Rs 365,233 = Rs 6,208,961, zakat Rs 155,224.</p></details>
-      <details lang="en" dir="ltr"><summary>What is the nisab of gold and silver?</summary><p>Gold: 7.5 tola (87.48 g). Silver: 52.5 tola (612.36 g). If you also have cash or silver, the silver nisab is usually used — ask a scholar.</p></details>
-      <details lang="en" dir="ltr"><summary>Where does the gold rate come from?</summary><p>The rate is estimated from the international gold price and the USD/PKR exchange rate, and may differ from your local Sarafa rate by 1–2%. Enter your jeweller's rate for an exact figure.</p></details>
+      <h2 class="only-ur">عام سوالات</h2>
+      <details class="only-ur"><summary>سونے پر زکوٰۃ کب فرض ہوتی ہے؟</summary><p>جب سونا ساڑھے سات تولے (تقریباً 87.48 گرام) یا اس سے زیادہ ہو اور اس پر ایک اسلامی سال گزر جائے تو اس کی قیمت کا 2.5 فیصد زکوٰۃ فرض ہوتی ہے۔</p></details>
+      <details class="only-ur"><summary>22 کیرٹ سونے کی زکوٰۃ کیسے نکالیں؟</summary><p>22 کیرٹ کا ایک تولے کا ریٹ معلوم کریں، اسے تولوں سے ضرب دیں، پھر کل رقم کا 2.5 فیصد زکوٰۃ ہے۔ اوپر والا کیلکولیٹر یہ خود کر دیتا ہے۔</p></details>
+      <details class="only-ur"><summary>کون سا ریٹ لگائیں؟</summary><p>جس دن زکوٰۃ واجب ہو اس دن کا بازاری ریٹ۔ بہت سے علماء کے نزدیک وہ قیمت لگائیں جو سنار آپ کو بیچنے پر دے گا۔ اپنے سنار سے پوچھ کر اوپر "اپنے سنار کا ریٹ" میں لکھ دیں۔</p></details>
+      <details class="only-ur"><summary>پہننے والے زیور پر بھی زکوٰۃ ہے؟</summary><p>حنفی فقہ (جو پاکستان میں عام ہے) کے مطابق پہننے والے زیور پر بھی زکوٰۃ ہے اگر وہ نصاب کو پہنچے۔</p></details>
+      <details class="only-ur"><summary>ماشہ اور رتی کیا ہیں؟</summary><p>1 تولہ = 12 ماشے، 1 ماشہ = 8 رتی۔ 1 تولہ = 11.664 گرام۔</p></details>
+      <h2 class="only-en" lang="en" dir="ltr">Zakat Calculator Pakistan — FAQ</h2>
+      <details class="only-en" lang="en" dir="ltr"><summary>How is zakat on gold calculated?</summary><p>If you own 7.5 tola (87.48 g) of gold or more for one lunar year, pay 2.5% of its value. Value = tola × today's per-tola rate for your karat. Example: 17 tola of 22K at Rs 365,233 = Rs 6,208,961, zakat Rs 155,224.</p></details>
+      <details class="only-en" lang="en" dir="ltr"><summary>What is the nisab of gold and silver?</summary><p>Gold: 7.5 tola (87.48 g). Silver: 52.5 tola (612.36 g). If you also have cash or silver, the silver nisab is usually used — ask a scholar.</p></details>
+      <details class="only-en" lang="en" dir="ltr"><summary>Where does the gold rate come from?</summary><p>The rate is estimated from the international gold price and the USD/PKR exchange rate, and may differ from your local Sarafa rate by 1–2%. Enter your jeweller's rate for an exact figure.</p></details>
     </article>
 
 
-    <article class="card text seo" lang="ur" id="zakat-table">
-      <h2>کتنے تولے سونے پر کتنی زکوٰۃ؟ (2026)</h2>
+    <article class="card text seo info" lang="ur" id="zakat-table">
+      <details><summary><h2>کتنے تولے سونے پر کتنی زکوٰۃ؟ (2026)</h2></summary>
       <p>نیچے آج کے ریٹ کے حساب سے مختلف وزن کے سونے کی زکوٰۃ دی گئی ہے (روپے میں)۔ ریٹ: <b id="tblRate">24 کیرٹ Rs 398,436 فی تولہ</b>۔</p>
       <div class="tbl-wrap"><table class="ztable">
         <thead><tr><th>تولے</th><th>24 کیرٹ</th><th>22 کیرٹ</th><th>21 کیرٹ</th></tr></thead>
@@ -220,7 +224,7 @@
       <h2>آسان زکوٰۃ کیلکولیٹر کیوں؟</h2>
       <p><b>آسان زکوٰۃ</b> پاکستان کا مفت <b>زکوٰۃ کیلکولیٹر</b> ہے جو تولہ، ماشہ، رتی اور گرام میں <b>سونے کی زکوٰۃ</b> نکالتا ہے۔ 24، 22، 21 اور 18 کیرٹ کے لیے <b>آج کا سونے کا ریٹ</b> خود لگ جاتا ہے، اور جو لوگ پڑھ نہیں سکتے وہ <b>اردو آواز</b> میں سن سکتے ہیں۔ نصاب ساڑھے سات تولے (87.48 گرام) اور زکوٰۃ 2.5 فیصد کے حساب سے، حنفی فقہ کے مطابق۔</p>
       <p lang="en" dir="ltr"><b>Asaan Zakat</b> is a free <b>zakat calculator for Pakistan</b>. Calculate <b>zakat on gold</b> by tola, masha, ratti or grams for 24K, 22K, 21K and 18K gold, using <b>today's gold rate in Pakistan</b>. Nisab is 7.5 tola (87.48 g) and zakat is 2.5% of the gold's value. Works in Urdu and English, with Urdu voice for people who cannot read.</p>
-      <p class="tags">زکوٰۃ کیلکولیٹر · سونے کی زکوٰۃ · 22 کیرٹ زکوٰۃ · ایک تولہ سونے کی زکوٰۃ · زکوٰۃ کا نصاب · zakat calculator Pakistan 2026 · zakat on gold per tola · gold rate today Pakistan</p>
+      </details>
     </article>
 
     <section class="card text faq rate-info" id="rate-source">

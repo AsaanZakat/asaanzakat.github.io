@@ -193,3 +193,28 @@ html[lang=en] .only-ur, html[lang=ur] .only-en{display:none}
 .ib-text b{font-size:17px}.ib-text small{font-size:13px;color:var(--muted)}
 .ib-yes{background:var(--green);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:16px;flex:none}
 .install-bar .x{width:34px;height:34px;flex:none}
+
+/* ---- declutter: calm, Google-style ---- */
+.card{box-shadow:none;border:1px solid #e8e4d8}
+.listen-all{background:#fff;border:1.5px solid var(--gold);color:#5a4100;font-size:18px;font-weight:700}
+.listen-all .spk{font-size:22px}
+.spk-btn{width:44px;height:44px;border:0;background:#f4efe1;font-size:20px}
+.step-no{width:34px;height:34px;font-size:17px}
+.res-icon{font-size:40px}
+.result.due{background:#f3faf6}
+.bd{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;text-align:start}
+.bd summary,.rate-more summary{color:var(--green2);font-weight:700;font-size:16px;cursor:pointer}
+.bd .breakdown{border:0;margin-top:6px;padding-top:0}
+.rate-more{margin-top:6px}
+.rate-more .rate-edit{margin-top:10px}
+.keep{margin:0 0 16px}
+.keep-btns{grid-template-columns:1fr 1fr}
+.keep-btn{flex-direction:row;justify-content:center;gap:8px;padding:12px 8px;font-size:16px;background:#fff!important}
+.keep-btn .ic{font-size:22px}
+.info details > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info details > summary::-webkit-details-marker{display:none}
+.info details > summary::after{content:"＋";color:var(--green);font-size:22px;font-weight:700}
+.info details[open] > summary::after{content:"－"}
+.info details > summary h2{margin:0;font-size:19px}
+.info details[open] > summary{margin-bottom:8px}
+.faq h2{font-size:19px}
