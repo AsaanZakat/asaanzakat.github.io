@@ -5,7 +5,7 @@ Static site: open `index.html`. No build step.
 ## Settings
 - `js/config.js` — AdSense ID and ad slots, backup gold rate, rate adjustment.
 - `ads.txt` — put your AdSense publisher ID here after approval.
-- `contact.html` — Google Form link (`__CONTACT_FORM_URL__`).
+- `contact.html` — Google Form (SAMAK Digital — Contact).
 - `https://asaanzakat.github.io/` placeholders (canonical, sitemap, robots, share image) — replaced with the live address at deploy.
 
 ## Voice
