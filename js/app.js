@@ -14,7 +14,7 @@
       q_weight: "کتنا سونا ہے؟", u_tola: "تولہ", u_gram: "گرام", tola: "تولہ", masha: "ماشہ", ratti: "رتی", gram: "گرام",
       more_weight: "ماشہ اور رتی بھی ہے؟ یہاں دبائیں", masha_hint: "12 ماشے = 1 تولہ · 8 رتی = 1 ماشہ", gram_hint: "1 تولہ = 11.664 گرام",
       res_zero: "پہلے سونا لکھیں", res_due: "آپ کی زکوٰۃ", res_notdue: "سونا ساڑھے 7 تولے سے کم ہے",
-      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "لنک کاپی", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
+      say_result: "زکوٰۃ سنیں", calc: "زکوٰۃ دیکھیں", details: "حساب کی تفصیل", change_rate: "اپنے سنار کا ریٹ لکھیں", install: "انسٹال", copy: "کاپی کریں", share_zakat: "زکوٰۃ شیئر کریں", more_apps: "انسٹاگرام / مزید", other_apps: "فیس بک، انسٹاگرام اور دوسری ایپس", ib_title: "فون میں محفوظ کریں", ib_sub: "اگلی بار ایک بٹن سے کھلے گی", ib_yes: "محفوظ کریں", site_share: "ویب سائٹ دوسروں کو بھیجیں", site_save: "ویب سائٹ اپنے فون میں محفوظ کریں", copied: "لنک کاپی ہو گیا ✔",
       help_android: "اوپر کونے میں <b>⋮</b> (تین نقطے) دبائیں، پھر <b>ہوم اسکرین میں شامل کریں</b> (Add to Home screen) دبائیں۔ ویب سائٹ کا نشان آپ کے فون پر آ جائے گا۔",
       help_ios: "نیچے <b>شیئر</b> کا نشان (⬆️) دبائیں، پھر <b>Add to Home Screen</b> دبائیں۔",
       help_pc: "کی بورڈ پر <b>Ctrl + D</b> دبائیں (میک پر <b>⌘ + D</b>) — ویب سائٹ بک مارک ہو جائے گی۔",
@@ -34,7 +34,7 @@
       q_weight: "How much gold?", u_tola: "Tola", u_gram: "Grams", tola: "Tola", masha: "Masha", ratti: "Ratti", gram: "Grams",
       more_weight: "Also have masha / ratti? Tap here", masha_hint: "12 masha = 1 tola · 8 ratti = 1 masha", gram_hint: "1 tola = 11.664 grams",
       res_zero: "Enter your gold first", res_due: "Your zakat", res_notdue: "Gold is less than 7.5 tola",
-      say_result: "Hear zakat (Urdu)", calc: "Show zakat", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy link", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
+      say_result: "Hear zakat (Urdu)", calc: "Show zakat", details: "How it was calculated", change_rate: "Enter your jeweller's rate", install: "Install", copy: "Copy", share_zakat: "Share zakat", more_apps: "Instagram / more", other_apps: "Facebook, Instagram & other apps", ib_title: "Save to your phone", ib_sub: "Open it with one tap next time", ib_yes: "Save", site_share: "Share this website", site_save: "Save this website on your phone", copied: "Link copied ✔",
       help_android: "Tap <b>⋮</b> (three dots) at the top corner, then <b>Add to Home screen</b>. The site icon will appear on your phone.",
       help_ios: "Tap the <b>Share</b> icon (⬆️) at the bottom, then <b>Add to Home Screen</b>.",
       help_pc: "Press <b>Ctrl + D</b> (<b>⌘ + D</b> on Mac) to bookmark this site.",
@@ -113,7 +113,7 @@
     ["tola", "masha", "ratti", "gram"].forEach(function (f) { var el = $(f); if (document.activeElement !== el) el.value = S[f]; });
 
     res.classList.remove("due", "notdue");
-    $("imgShare").hidden = c.w <= 0; $("bdWrap").hidden = c.w <= 0;
+    $("imgShare").hidden = c.w <= 0; $("zkMore").hidden = c.w <= 0; $("bdWrap").hidden = c.w <= 0;
     if (S.myRate) $("rateMore").open = true; $("sayBtn").hidden = false;
     if (c.w <= 0) {
       $("resIcon").textContent = "✋"; $("resLabel").textContent = t("res_zero"); $("resAmount").textContent = "Rs 0"; $("resWords").textContent = "";
@@ -201,16 +201,26 @@
   function siteUrl() { return location.origin + location.pathname; }
   function showHelp(html) { var h = $("saveHelp"); h.innerHTML = html; h.hidden = false; h.scrollIntoView({ behavior: "smooth", block: "center" }); }
 
-  function openShareSheet() {
-    var url = siteUrl(), msg = encodeURIComponent(t("wa") + " " + url);
-    $("shWa").href = (isAndroid || isIOS ? "https://wa.me/?text=" : "https://web.whatsapp.com/send?text=") + msg;
-    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-    $("shareUrl").textContent = url; $("shareSheet").hidden = false;
+  var shareText = "";
+  function openShareSheet(text, titleKey) {
+    var url = siteUrl(); shareText = text;
+    $("shareTitle").textContent = t(titleKey || "site_share");
+    $("shWa").href = waLink(text);
+    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(text);
+    $("shMs").href = "fb-messenger://share/?link=" + encodeURIComponent(url);
+    $("shMs").hidden = !(isAndroid || isIOS);   // Messenger link only works in the phone app
+    $("shMore").hidden = !navigator.share;
+    $("shCopy").lastChild.textContent = t("copy");
+    $("shareUrl").textContent = text; $("shareSheet").hidden = false;
   }
-  $("siteShare").addEventListener("click", function () { location.href = waLink(t("wa") + " " + siteUrl()); });
+  $("siteShare").addEventListener("click", function () { openShareSheet(t("wa") + " " + siteUrl()); });
+  $("zkMore").addEventListener("click", function () { if (calc().w <= 0) { play(["zero"]); return; } openShareSheet(summaryText(), "share_zakat"); });
+  $("shMore").addEventListener("click", function () {
+    navigator.share({ title: t("title"), text: shareText }).catch(function () {});
+  });
   $("shCopy").addEventListener("click", function () {
-    var url = siteUrl(), done = function () { $("shCopy").lastChild.textContent = t("copied"); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, done); else done();
+    var done = function () { $("shCopy").lastChild.textContent = t("copied"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(shareText).then(done, done); else done();
   });
   document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", function () { $("shareSheet").hidden = true; }); });
   $("shareSheet").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });

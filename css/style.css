@@ -221,3 +221,9 @@ html[lang=en] .only-ur, html[lang=ur] .only-en{display:none}
 .credit{margin-top:10px;font-size:13px}
 .biz{background:#f3faf6;border:1px solid #cfe7d8;border-radius:14px;padding:12px 16px;margin:12px 0 18px}
 .biz h2{margin-top:0}
+.more-share{display:block;margin:8px auto 0;background:none;border:0;color:var(--green2);font-weight:700;font-size:16px;text-decoration:underline;cursor:pointer}
+.share-icons{flex-wrap:wrap;row-gap:14px}
+.share-icons > *{width:30%}
+.ms-c{background:linear-gradient(135deg,#0695ff,#a334fa 60%,#ff6968);font-size:28px}
+.mo-c{background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);font-size:34px}
+.share-url{white-space:pre-line;direction:rtl;font-family:inherit}

@@ -144,6 +144,7 @@
       <button class="say-result" id="sayBtn" type="button"><span aria-hidden="true">🔊</span> <span data-i="say_result">زکوٰۃ سنیں</span></button>
       <div class="share-row">
       <a id="imgShare" class="wa" href="#" rel="noopener"><span aria-hidden="true">💬</span> <span data-i="share">واٹس ایپ پر بھیجیں</span></a>
+      <button type="button" id="zkMore" class="more-share"><span aria-hidden="true">↗</span> <span data-i="other_apps">فیس بک، انسٹاگرام اور دوسری ایپس</span></button>
       </div>
       <details class="bd" id="bdWrap"><summary data-i="details">حساب کی تفصیل</summary><dl class="breakdown" id="breakdown"></dl></details>
     </section>
@@ -264,10 +265,12 @@
 
 <div class="sheet-bg" id="shareSheet" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-    <div class="sheet-head"><b id="shareTitle" data-i="site_share">ویب سائٹ دوسروں کو بھیجیں</b><button type="button" class="x" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-head"><b id="shareTitle">ویب سائٹ دوسروں کو بھیجیں</b><button type="button" class="x" data-close aria-label="Close">✕</button></div>
     <div class="share-icons">
       <a id="shWa" target="_blank" rel="noopener"><span class="si wa-c">💬</span><span>WhatsApp</span></a>
       <a id="shFb" target="_blank" rel="noopener"><span class="si fb-c">f</span><span>Facebook</span></a>
+      <a id="shMs" target="_blank" rel="noopener"><span class="si ms-c">✉️</span><span>Messenger</span></a>
+      <button type="button" id="shMore"><span class="si mo-c">⋯</span><span data-i="more_apps">انسٹاگرام / مزید</span></button>
       <button type="button" id="shCopy"><span class="si cp-c">🔗</span><span data-i="copy">لنک کاپی</span></button>
     </div>
     <div class="share-url" id="shareUrl" dir="ltr"></div>
