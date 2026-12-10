@@ -212,6 +212,7 @@
     var url = siteUrl(); shareText = text;
     $("shareTitle").textContent = t(titleKey || "site_share");
     $("shWa").href = waLink(text);
+    if (isAndroid || isIOS) $("shWa").removeAttribute("target"); // app link: no blank tab left behind
     $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(text);
     $("shMs").href = "fb-messenger://share/?link=" + encodeURIComponent(url);
     $("shMs").hidden = !(isAndroid || isIOS);   // Messenger link only works in the phone app
@@ -345,9 +346,13 @@
   }
   function waFallback(text) { location.href = "https://wa.me/?text=" + encodeURIComponent(text); }
   // Share = plain WhatsApp link. On phones it opens WhatsApp straight to the contact list.
+  // Android: an intent aimed at the WhatsApp app itself, so Android does not ask "Open with…" — WhatsApp opens
+  // straight on its contact list. If WhatsApp is not installed, Chrome falls back to the wa.me link.
   function waLink(text) {
-    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    return (mobile ? "https://wa.me/?text=" : "https://web.whatsapp.com/send?text=") + encodeURIComponent(text);
+    var ua = navigator.userAgent, enc = encodeURIComponent(text);
+    if (/Android/i.test(ua)) return "intent://send?text=" + enc + "#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent("https://wa.me/?text=" + enc) + ";end";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "whatsapp://send?text=" + enc;
+    return "https://web.whatsapp.com/send?text=" + enc;
   }
   $("imgShare").addEventListener("click", function (e) {
     if (calc().w <= 0) { e.preventDefault(); play(["zero"]); $("tola").focus(); return; }
