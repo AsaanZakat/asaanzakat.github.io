@@ -1,3 +1,37 @@
-{"name":"آسان زکوٰۃ — Asaan Zakat","short_name":"آسان زکوٰۃ","start_url":"./","display":"standalone","dir":"rtl","lang":"ur",
- "background_color":"#f6f3ea","theme_color":"#0b5d36",
- "icons":[{"src":"img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"img/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "آسان زکوٰۃ — Asaan Zakat",
+ "short_name": "آسان زکوٰۃ",
+ "start_url": "/",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ur",
+ "background_color": "#f6f3ea",
+ "theme_color": "#0b5d36",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/",
+ "scope": "/",
+ "description": "سونے کی زکوٰۃ کا آسان کیلکولیٹر — اردو آواز کے ساتھ۔ Easy gold zakat calculator for Pakistan.",
+ "orientation": "portrait",
+ "categories": [
+  "finance",
+  "lifestyle",
+  "utilities"
+ ]
+}
